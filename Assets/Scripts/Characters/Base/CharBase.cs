@@ -10,7 +10,7 @@ public class CharBase : MonoBehaviour, IBurst
     protected bool CanUseSkill1 => cooltime[(int)SkillName.Skill1].Current == 0 && can_control;
     protected bool CanUseSkill2 => cooltime[(int)SkillName.Skill2].Current == 0 && can_control;
     protected bool CanUseDash => cooltime[(int)SkillName.Dash].Current == 0 && can_control;
-    public List<State> State => _states;
+    public MoveSpeed MoveSpeed => moveSpeed;
 
     // ----- 定数 ----- //
     const float DASH_POWER = 15.0f;
@@ -25,11 +25,11 @@ public class CharBase : MonoBehaviour, IBurst
     public int id { get; set; } = 0;
     public int max_burst { get; set; } = 100;
     public int burst { get; set; } = 0;
-    public float rigid {  get; set; } = 0;
+    public float rigid { get; set; } = 0;
     public Cooltime[] cooltime = new Cooltime[3];
     public bool can_control = true;
     public float regen_burst_timer = 0;
-    protected List<State> _states = new();
+    protected MoveSpeed moveSpeed = new(1);
 
 
     [Header("◇カーソル")]
@@ -52,7 +52,7 @@ public class CharBase : MonoBehaviour, IBurst
     [SerializeField] AudioClip CTSound;
 
     [Header("◇ダッシュSE")]
-    [SerializeField] AudioClip dash_se;  
+    [SerializeField] AudioClip dash_se;
     //点滅演出用
     [SerializeField] Color flash_color = Color.white;
     [SerializeField] float flash_duration = 0.5f;
@@ -74,15 +74,15 @@ public class CharBase : MonoBehaviour, IBurst
         rb = GetComponent<Rigidbody2D>();
         audioSource = GetComponent<AudioSource>();
         sprite = GetComponent<SpriteRenderer>();
-        
+
         //
         cursor_obj = Instantiate(cursor_pf, transform.position, Quaternion.identity).GetComponent<Arrow>();
         cursor_obj.Refresh(direction);
         cursor_obj.Set(this);
-        
+
         //
         max_burst = data.max_burst;
-        _states.Add(new MoveSpeed(data.speed));
+        moveSpeed = new(data.speed);
 
         //
         foreach (var ct in cooltime)
@@ -102,8 +102,7 @@ public class CharBase : MonoBehaviour, IBurst
         float time = Time.deltaTime;
 
         // 移動速度更新
-        foreach (var state in _states)
-            state.UpdateAttribute(time);
+        moveSpeed.AttributeUpdate(Time.deltaTime);
 
         // 硬直の更新
         if (rigid > 0.0f)
@@ -141,12 +140,12 @@ public class CharBase : MonoBehaviour, IBurst
         {
             // 硬直が無ければ移動
             if (rigid == 0)
-                rb.linearVelocity = vec * _states[(int)StateName.Speed].CurrentState;
+                rb.linearVelocity = vec * moveSpeed.Value;
             // 硬直があれば移動不可
             else
                 rb.linearVelocity = Vector2.zero;
         }
-        else if(burst>=max_burst)rb.linearVelocity = Vector2.zero;
+        else if (burst >= max_burst) rb.linearVelocity = Vector2.zero;
     }
 
     /// <summary> プレイヤーにダメージを与える </summary>
@@ -178,7 +177,7 @@ public class CharBase : MonoBehaviour, IBurst
         }
     }
     /// <summary> ダメージ量に応じたSEを再生 </summary>
-     protected void PlayDamageSE(int value)
+    protected void PlayDamageSE(int value)
     {
         if (audioSource == null) return;
 
@@ -239,7 +238,7 @@ public class CharBase : MonoBehaviour, IBurst
     //}
 
     /// <summary> 移動関数 </summary>
-    public void Move(InputAction.CallbackContext ctx)
+    virtual public void Move(InputAction.CallbackContext ctx)
     {
         // ベクトルの取得
         vec = ctx.ReadValue<Vector2>();
@@ -319,7 +318,7 @@ public class CharBase : MonoBehaviour, IBurst
         return null;
     }
 
-    IEnumerator EDash()
+    virtual protected IEnumerator EDash()
     {
         yield return new WaitForSeconds(DASHING_SECONDS);
         rb.linearVelocity = Vector2.zero;
@@ -345,6 +344,10 @@ public class CharBase : MonoBehaviour, IBurst
     {
         foreach (var ct in cooltime)
             ct.OnCooltimeCharged -= PlayCooltimeChargedSound;
+
+        // キャラと一緒に矢印も破棄する
+        if (cursor_obj != null)
+            Destroy(cursor_obj.gameObject);
     }
 }
 

@@ -67,9 +67,8 @@ public class MushroomDamageArea : MonoBehaviour
 
         if (character != null)
         {
-            character.State[(int)StateName.Speed].AddState(
-                new Attribute(slowValue, slowDuration)
-            );
+            character.MoveSpeed.RemoveEffect((int)CharId.Mushroom);
+            character.MoveSpeed.AddEffect(new(slowValue, slowDuration, (int)CharId.Mushroom));
         }
 
         // É_ÉÅÅ[ÉW

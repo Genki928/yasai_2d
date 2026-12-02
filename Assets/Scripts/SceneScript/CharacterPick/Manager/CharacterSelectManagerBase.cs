@@ -259,5 +259,7 @@ public enum CharId
     Corn = 3,
     WaterMelon = 4,
     Mushroom = 5,
-    random = 6
+    Cabbage = 6,
+    Bamboo = 7,
+    random = 8,
 }
