@@ -122,9 +122,10 @@ MonoBehaviour:
   flash_color: {r: 1, g: 1, b: 1, a: 1}
   flash_duration: 0.5
   audioSource: {fileID: 0}
-  sprite: {fileID: 0}
+  sprite: {fileID: 6686378155813495024}
   spear: {fileID: 7542338002247780186, guid: 205178f843d96cc47b4eeed30afe2b4e, type: 3}
   wall: {fileID: 3039591459505138851, guid: 422c7e7c0a8b148409dfaaacdd69d842, type: 3}
+  bamboo_default: {fileID: 0}
   createPointPrefab: {fileID: 5607859952205750569, guid: ebf10e5f2de97424297213363ff4093f, type: 3}
   MAX_DISTANCE: 2
   DESTROY_TIME: 10

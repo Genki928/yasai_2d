@@ -7,6 +7,7 @@ public class Bamboo : CharBase
 {
     [SerializeField] GameObject spear;
     [SerializeField] GameObject wall;
+    public Sprite bamboo_default;
 
     // 長押し検知
     [SerializeField] GameObject createPointPrefab;
@@ -119,5 +120,10 @@ public class Bamboo : CharBase
             Destroy(Instantiate(wall, center - perpendicular * 0.8f * i, Quaternion.identity), DESTROY_TIME);
             yield return new WaitForSeconds(0.1f);
         }
+    }
+
+    public override Sprite GetDefaultImage()
+    {
+        return bamboo_default;
     }
 }
