@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class SelectCursor : MonoBehaviour
@@ -15,7 +14,7 @@ public class SelectCursor : MonoBehaviour
         if (interact) return;
 
         // カーソルを移動
-        CursorMove(DIRECT.RIGHT, id);
+        CursorMove(DIRECT.RIGHT);
     }
 
     public void CursorMoveLeft(InputAction.CallbackContext ctx)
@@ -27,7 +26,7 @@ public class SelectCursor : MonoBehaviour
         if (interact) return;
 
         // カーソルを移動
-        CursorMove(DIRECT.LEFT, id);
+        CursorMove(DIRECT.LEFT);
     }
 
     public void CursorMoveUp(InputAction.CallbackContext ctx)
@@ -39,7 +38,7 @@ public class SelectCursor : MonoBehaviour
         if (interact) return;
 
         // カーソルを移動
-        CursorMove(DIRECT.UP, id);
+        CursorMove(DIRECT.UP);
     }
 
     public void CursorMoveDown(InputAction.CallbackContext ctx)
@@ -51,20 +50,20 @@ public class SelectCursor : MonoBehaviour
         if (interact) return;
 
         // カーソルを移動
-        CursorMove(DIRECT.DOWN, id);
+        CursorMove(DIRECT.DOWN);
     }
 
-    protected void CursorMove(DIRECT direct, int id)
+    protected void CursorMove(DIRECT direct)
     {
         // カーソルを移動
-        var nextIcon = cursor[id].Icon.Icons[(int)direct];
-        cursorObj[id].transform.position = nextIcon.transform.position;
+        //var nextIcon = Icon.Icons[(int)direct];
+        //transform.position = nextIcon.transform.position;
 
-        // カーソルの描画
-        cursor[id].SetIcon(nextIcon);
-        Draw(id);
+        //// カーソルの描画
+        //SetIcon(nextIcon);
+        //Draw(id);
 
-        // SEの再生
-        audioSource.PlayOneShot(audioAssets.CursorMoveSE);
+        //// SEの再生
+        //audioSource.PlayOneShot(audioAssets.CursorMoveSE);
     }
 }
