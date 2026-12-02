@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,9 +11,10 @@ using UnityEngine.UI;
 public class SelectCursorManager : MonoBehaviour
 {
     [Header("▼ Cursor")]
-    [SerializeField] int PLAYER_COUNT = 1;
+    [SerializeField] int PLAYER_COUNT = 2;
     [SerializeField] GameObject cursorPrefab;
     List<SelectCursor> cursorObj = new();
+
     [SerializeField] GameObject ui;
     [SerializeField] List<IconSelecter> firstIcon = new();
     [SerializeField] List<Model> model = new();
@@ -25,6 +27,13 @@ public class SelectCursorManager : MonoBehaviour
     AudioSource audioSource;
 
     [SerializeField] string NEXT_SCENE = "";
+
+    // 全員決定しているか
+    public bool IsAllPlayerReady =>
+        cursorObj.Count(x => x.Interact) == PLAYER_COUNT;
+
+    // キャンセル操作を検知するフラグ
+    public bool WasCanceled { get; private set; }
 
     void Start()
     {
@@ -39,25 +48,32 @@ public class SelectCursorManager : MonoBehaviour
 
             // 初期アイコンの設定
             cursor.transform.SetParent(ui.transform, false);
+
             var sc = cursor.GetComponent<SelectCursor>();
             sc.Init(firstIcon[i], model[i], signboard[i], i);
             cursorObj.Add(sc);
 
-            //
+            // イベント登録
             sc.OnInteract += InteractCheck;
             sc.OnCancel += CancelCheck;
             sc.OnReady += DisplayReady;
 
             cursor.GetComponent<Image>().sprite = sprite[i];
         }
+
         audioSource = GetComponent<AudioSource>();
         NEXT_SCENE = SceneName.BATTLE_PVP;
     }
 
     void DisplayReady()
     {
-        Debug.Log(cursorObj.Count(x => x.Interact) == PLAYER_COUNT);
-        readyText.SetActive(cursorObj.Count(x => x.Interact) == PLAYER_COUNT);
+        Debug.Log(
+            cursorObj.Count(x => x.Interact) == PLAYER_COUNT
+        );
+
+        readyText.SetActive(
+            cursorObj.Count(x => x.Interact) == PLAYER_COUNT
+        );
     }
 
     void InteractCheck()
@@ -65,45 +81,61 @@ public class SelectCursorManager : MonoBehaviour
         if (cursorObj.Count(x => x.Interact) == PLAYER_COUNT)
         {
             CharId[] num = new CharId[PLAYER_COUNT];
+
             for (int i = 0; i < PLAYER_COUNT; i++)
             {
-                // カーソルが対象としているアイコンから、キャラクターのIDを取得
+                // カーソルが対象としているアイコンからIDを取得
                 num[i] = cursorObj[i].SelectingCharacterID;
 
-                // ランダムが選択されているなら、キャラクターを抽選
+                // ランダムなら抽選
                 if (num[i] == CharId.random)
-                    num[i] = (CharId)Random.Range(0, (int)CharId.random);
+                {
+                    num[i] = (CharId)Random.Range(
+                        0,
+                        (int)CharId.random
+                    );
+                }
             }
 
             // スタティック変数に代入
             PlayerPick.pick = num;
+
             Debug.Log(num[0] + " / " + num[1]);
 
-            // SEの再生
-            StartCoroutine(WaitAndLoadScene(audioAssets.SelectSE, NEXT_SCENE));
+            // シーン切り替え
+            StartCoroutine(
+                WaitAndLoadScene(audioAssets.SelectSE, NEXT_SCENE)
+            );
+
             return;
         }
     }
 
     void CancelCheck()
     {
-//<<<<<<< HEAD
-//        //if (cursorObj.Count(x => x.Interact) == 0)
-//        //{
-//        //    StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
-//        //}
-//=======
-//        if (cursorObj.Count(x => x.Interact) == 0)
-//        {
-//            //StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
-//        }
-//>>>>>>> 96e7b6a (back縺ｫ繝√Ε繝ｼ繧ｸ繧剃ｻ倥￠縺・
+        // キャンセル操作を記録
+        WasCanceled = true;
+
+        // 誰も決定していなければSEを鳴らさない
+        if (cursorObj.Count(x => x.Interact) == 0)
+            return;
+
+        // キャンセルSEを再生
+        audioSource.PlayOneShot(audioAssets.CancelSE);
+    }
+
+    // キャンセルフラグをリセット
+    public void ResetCancelFlag()
+    {
+        WasCanceled = false;
     }
 
     IEnumerator WaitAndLoadScene(AudioClip clip, string sceneName)
     {
         //audioSource.PlayOneShot(clip);
+
         yield return new WaitForSeconds(clip.length);
+
         SceneManager.LoadScene(sceneName);
     }
 }

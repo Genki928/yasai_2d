@@ -18,7 +18,7 @@ public class ChargeGauge : MonoBehaviour
     float targetCharge = 0.75f;
 
     [Header("◇キャラクターセレクト")]
-    //CharacterSelectManagerBase selectManager;
+    [SerializeField] SelectCursorManager selectManager;
 
     [Header("◇効果音")]
     [SerializeField] AudioSource audioSource;
@@ -30,21 +30,42 @@ public class ChargeGauge : MonoBehaviour
     private float chargeValue = 0f;
     private bool isTransitioning = false;
 
+    // キャンセル後、ボタンを離すまでチャージを禁止
+    private bool waitForRelease = false;
+
     void Update()
     {
         if (isTransitioning) return;
 
-        //// プレイヤーが決定中なら入力を受け付けない
-        //if (selectManager != null &&
-        //    !selectManager.IsNoPlayerReady)
-        //{
-        //    chargeValue = 0f;
-        //    fillImage.fillAmount = 0f;
-        //    return;
-        //}
-
-        // 入力チェック
         bool isPressed = IsChargeButtonPressed();
+
+        // キャンセル操作を検知
+        if (selectManager != null && selectManager.WasCanceled)
+        {
+            ResetGauge();
+
+            // ボタンを離すまでチャージ禁止
+            waitForRelease = true;
+
+            selectManager.ResetCancelFlag();
+        }
+
+        // ボタンを離すまで待機
+        if (waitForRelease)
+        {
+            if (!isPressed)
+                waitForRelease = false;
+
+            return;
+        }
+
+        // 2人とも決定していたらチャージ不可
+        if (selectManager != null &&
+            selectManager.IsAllPlayerReady)
+        {
+            ResetGauge();
+            return;
+        }
 
         if (isPressed)
         {
@@ -68,10 +89,15 @@ public class ChargeGauge : MonoBehaviour
         }
         else
         {
-            // ボタンを離したらリセット
-            chargeValue = 0f;
-            fillImage.fillAmount = 0f;
+            ResetGauge();
         }
+    }
+
+    // ゲージをリセット
+    void ResetGauge()
+    {
+        chargeValue = 0f;
+        fillImage.fillAmount = 0f;
     }
 
     // 入力判定
@@ -95,6 +121,9 @@ public class ChargeGauge : MonoBehaviour
     // 効果音再生後にシーン切り替え
     IEnumerator PlaySEAndChangeScene()
     {
+        // 二重実行防止
+        if (isTransitioning) yield break;
+
         isTransitioning = true;
 
         // 効果音が設定されている場合のみ再生
@@ -102,9 +131,8 @@ public class ChargeGauge : MonoBehaviour
         {
             audioSource.PlayOneShot(chargeSE);
 
-            yield return new WaitWhile(
-                () => audioSource.isPlaying
-            );
+            // 効果音の長さだけ待機
+            yield return new WaitForSeconds(chargeSE.length);
         }
 
         // シーン切り替え

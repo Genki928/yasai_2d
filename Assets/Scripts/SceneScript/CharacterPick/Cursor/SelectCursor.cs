@@ -58,19 +58,21 @@ public class SelectCursor : MonoBehaviour
 
     public void Cancel(InputAction.CallbackContext ctx)
     {
-        // 入力中じゃなければ中断
         if (!ctx.performed) return;
 
-        // 入力を偽に切り替える
+        // 決定していなければキャンセル処理をしない
+        if (!interact) return;
+
+        // キャンセルイベント
         OnCancel?.Invoke();
+
+        // 決定状態を解除
         interact = false;
+
         OnReady?.Invoke();
 
         // カーソルの描画
         Draw();
-
-        // SEの再生
-        audioSource.PlayOneShot(audioAssets.CancelSE);
     }
 
     public void CursorMoveRight(InputAction.CallbackContext ctx)

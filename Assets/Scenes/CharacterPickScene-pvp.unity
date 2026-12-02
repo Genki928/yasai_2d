@@ -1228,6 +1228,7 @@ MonoBehaviour:
   - {fileID: 8533349016902187879, guid: 15996b4a8a2720d48815dae4879714c3, type: 3}
   readyText: {fileID: 489888933}
   audioAssets: {fileID: 11400000, guid: d8626214e3496f245be488af10390298, type: 2}
+  NEXT_SCENE: 
 --- !u!1 &1270767327
 GameObject:
   m_ObjectHideFlags: 0
@@ -1424,6 +1425,10 @@ PrefabInstance:
       propertyPath: chargeSE
       value: 
       objectReference: {fileID: 8300000, guid: f3a26dd2c4a665f44aaf25227d5d0133, type: 3}
+    - target: {fileID: 4077181003631473875, guid: 619458700b19e224a8aacc7f842e7b24, type: 3}
+      propertyPath: selectManager
+      value: 
+      objectReference: {fileID: 1224603761}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
