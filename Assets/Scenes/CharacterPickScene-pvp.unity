@@ -225,50 +225,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6298926804683824485, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
   m_PrefabInstance: {fileID: 140470900}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &140470902 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9049834906563382136, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
-  m_PrefabInstance: {fileID: 140470900}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
---- !u!114 &140470903 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2803690920089666053, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
-  m_PrefabInstance: {fileID: 140470900}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
---- !u!114 &140470904 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4052837245812474053, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
-  m_PrefabInstance: {fileID: 140470900}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
---- !u!114 &140470905 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7152099866274613688, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
-  m_PrefabInstance: {fileID: 140470900}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!114 &152824156 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4618156151337208691, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
@@ -465,50 +421,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6298926804683824485, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
   m_PrefabInstance: {fileID: 591995507}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &591995509 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9049834906563382136, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
-  m_PrefabInstance: {fileID: 591995507}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
---- !u!114 &591995510 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2803690920089666053, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
-  m_PrefabInstance: {fileID: 591995507}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
---- !u!114 &591995511 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4052837245812474053, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
-  m_PrefabInstance: {fileID: 591995507}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
---- !u!114 &591995512 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7152099866274613688, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
-  m_PrefabInstance: {fileID: 591995507}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1 &761300058
 GameObject:
   m_ObjectHideFlags: 0
@@ -854,7 +766,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1224603757}
-  - component: {fileID: 1224603759}
+  - component: {fileID: 1224603761}
   - component: {fileID: 1224603760}
   - component: {fileID: 1224603755}
   - component: {fileID: 1224603758}
@@ -892,7 +804,7 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1224603759}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PvPCharacterPickManager, Assembly-CSharp
         m_MethodName: CursorMoveUp
         m_Mode: 0
@@ -908,7 +820,7 @@ MonoBehaviour:
     m_ActionName: 'Picker/Up[/Keyboard/w]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1224603759}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PvPCharacterPickManager, Assembly-CSharp
         m_MethodName: CursorMoveDown
         m_Mode: 0
@@ -924,7 +836,7 @@ MonoBehaviour:
     m_ActionName: 'Picker/Down[/Keyboard/s]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1224603759}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PvPCharacterPickManager, Assembly-CSharp
         m_MethodName: CursorMoveRight
         m_Mode: 0
@@ -940,7 +852,7 @@ MonoBehaviour:
     m_ActionName: 'Picker/Right[/Keyboard/d]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1224603759}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PvPCharacterPickManager, Assembly-CSharp
         m_MethodName: CursorMoveLeft
         m_Mode: 0
@@ -956,7 +868,7 @@ MonoBehaviour:
     m_ActionName: 'Picker/Left[/Keyboard/a]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1224603759}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PvPCharacterPickManager, Assembly-CSharp
         m_MethodName: Interact
         m_Mode: 0
@@ -972,7 +884,7 @@ MonoBehaviour:
     m_ActionName: 'Picker/Interact[/Keyboard/z]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1224603759}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PvPCharacterPickManager, Assembly-CSharp
         m_MethodName: Cancel
         m_Mode: 0
@@ -1119,40 +1031,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &1224603759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1224603754}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a962abb5412102e469a62568825e0568, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PvPCharacterPickManager
-  cursorPrefab: {fileID: 1833491355377103544, guid: 5a4424b64cb2ae240a3a53a8f0033486, type: 3}
-  cursorSprite:
-  - {fileID: -1645374030688051754, guid: 9694b69fe91b91b40a36a9b0d5ece5de, type: 3}
-  - {fileID: 8533349016902187879, guid: 15996b4a8a2720d48815dae4879714c3, type: 3}
-  baseIcon:
-  - {fileID: 4096264478434804781}
-  - {fileID: 7627880541625907060}
-  model:
-  - model: {fileID: 3465179786902806164}
-    name: {fileID: 1394810176}
-    skill1: {fileID: 591995512}
-    lore1: {fileID: 591995511}
-    skill2: {fileID: 591995510}
-    lore2: {fileID: 591995509}
-  - model: {fileID: 2705634860650116551}
-    name: {fileID: 761300059}
-    skill1: {fileID: 140470905}
-    lore1: {fileID: 140470904}
-    skill2: {fileID: 140470903}
-    lore2: {fileID: 140470902}
-  readyObj: {fileID: 1611819626}
-  audioAssets: {fileID: 11400000, guid: d8626214e3496f245be488af10390298, type: 2}
 --- !u!114 &1224603760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1169,6 +1047,25 @@ MonoBehaviour:
   - {fileID: 1302359065}
   - {fileID: 2105971945}
   _audioClip: {fileID: 8300000, guid: bf2fd588f3f3e0d41a648f2f186444f4, type: 3}
+--- !u!114 &1224603761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1224603754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6dae01ddc2bd149b0599100f9af5b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectCursorManager
+  PLAYER_COUNT: 2
+  cursorPrefab: {fileID: 8368805579619256070, guid: 87c7ac2202f1d324c9e076342e237241, type: 3}
+  ui: {fileID: 7150299882173423001}
+  firstIcon:
+  - {fileID: 4096264478434804781}
+  - {fileID: 1909123893}
+  audioAssets: {fileID: 11400000, guid: d8626214e3496f245be488af10390298, type: 2}
 --- !u!1 &1302359065 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2613502841465508796, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
@@ -1462,11 +1359,6 @@ PrefabInstance:
 --- !u!224 &1611819625 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1808134666378659516, guid: 096a9c2ded2d4b84db76807878f4296c, type: 3}
-  m_PrefabInstance: {fileID: 1611819624}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1611819626 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7868253318545637614, guid: 096a9c2ded2d4b84db76807878f4296c, type: 3}
   m_PrefabInstance: {fileID: 1611819624}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1738713964 stripped
@@ -2103,17 +1995,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &7627880541625907060 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7296355241227842971, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
-  m_PrefabInstance: {fileID: 3567650348561058932}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17dcc070bc3850647b265720f1f4a92a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IconSelecter
 --- !u!114 &7954868582020034813
 MonoBehaviour:
   m_ObjectHideFlags: 0

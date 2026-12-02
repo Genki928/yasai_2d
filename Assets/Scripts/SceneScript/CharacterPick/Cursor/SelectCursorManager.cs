@@ -1,20 +1,85 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using Const;
 
 public class SelectCursorManager : MonoBehaviour
 {
-    [SerializeField] GameObject cursorPrefab;
+    [Header("▼ Cursor")]
     [SerializeField] int PLAYER_COUNT = 1;
+    [SerializeField] GameObject cursorPrefab;
+    List<SelectCursor> cursorObj = new();
+    [SerializeField] GameObject ui;
+    [SerializeField] List<IconSelecter> firstIcon = new();
+
+    [SerializeField] CharacterSelectAA audioAssets;
+    AudioSource audioSource;
+
+    protected string NEXT_SCENE = "";
 
     void Start()
     {
         for (int i = 0; i < PLAYER_COUNT; i++)
         {
+            // 生成
             PlayerInput cursor;
             cursor = PlayerInput.Instantiate(
                 cursorPrefab,
-                pairWithDevices: Gamepad.all[i]
+                pairWithDevice: Gamepad.all[i]
             );
+
+            // 初期アイコンの設定
+            cursor.transform.SetParent(ui.transform, false);
+            var sc = cursor.GetComponent<SelectCursor>();
+            sc.Init(firstIcon[i], i);
+
+            //
+            sc.OnInteract += InteractCheck;
+            sc.OnCancel += CancelCheck;
         }
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    void InteractCheck()
+    {
+        if (cursorObj.Count(x => x.Interact) == PLAYER_COUNT)
+        {
+            CharId[] num = new CharId[PLAYER_COUNT];
+            for (int i = 0; i < PLAYER_COUNT; i++)
+            {
+                // カーソルが対象としているアイコンから、キャラクターのIDを取得
+                num[i] = cursorObj[i].SelectingCharacterID;
+
+                // ランダムが選択されているなら、キャラクターを抽選
+                if (num[i] == CharId.random)
+                    num[i] = (CharId)Random.Range(0, (int)CharId.random);
+            }
+
+            // スタティック変数に代入
+            PlayerPick.pick = num;
+            Debug.Log(num[0] + " / " + num[1]);
+
+            // SEの再生
+            StartCoroutine(WaitAndLoadScene(audioAssets.SelectSE, NEXT_SCENE));
+            return;
+        }
+    }
+
+    void CancelCheck()
+    {
+        if (cursorObj.Count(x => x.Interact) == 0)
+        {
+            StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
+        }
+    }
+
+    IEnumerator WaitAndLoadScene(AudioClip clip, string sceneName)
+    {
+        audioSource.PlayOneShot(clip);
+        yield return new WaitForSeconds(clip.length);
+        SceneManager.LoadScene(sceneName);
     }
 }

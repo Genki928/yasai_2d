@@ -228,17 +228,17 @@ public class CharacterSelectManagerBase : MonoBehaviour
             this.interact = interact;
         }
     }
+}
 
-    [Serializable]
-    protected class Model
-    {
-        public Image model;
-        public Text name;
-        public Text skill1;
-        public Text lore1;
-        public Text skill2;
-        public Text lore2;
-    }
+[Serializable]
+public class Model
+{
+    public Image model;
+    public Text name;
+    public Text skill1;
+    public Text lore1;
+    public Text skill2;
+    public Text lore2;
 }
 
 public static class PVESelectedCharId
