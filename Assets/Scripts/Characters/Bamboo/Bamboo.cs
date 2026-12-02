@@ -7,19 +7,29 @@ public class Bamboo : CharBase
 {
     [SerializeField] GameObject spear;
     [SerializeField] GameObject wall;
+    public Sprite bamboo_default;
 
     // 長押し検知
-    [SerializeField] InputActionReference hold;
     [SerializeField] GameObject createPointPrefab;
     GameObject createPoint;
     [SerializeField] float MAX_DISTANCE = 1.0f;
-    InputAction holdAction;
+    InputAction holdAction;      // このプレイヤー自身のスキル2アクション（Skill2で取得）
     float holdPer = 0.0f;
+    [SerializeField] float DESTROY_TIME = 10.0f;
 
     override protected void Start()
     {
         base.Start();
-        holdAction = hold;
+
+        // 1と2の確認
+        Debug.Log($"Bamboo default = {(bamboo_default == null ? "null" : bamboo_default.name)}");
+
+        // 3の対策（他キャラと同じように代入しておく）
+        sprite = GetComponent<SpriteRenderer>();
+
+        // 未設定なら開始時の画像で代用
+        if (bamboo_default == null && sprite != null)
+            bamboo_default = sprite.sprite;
     }
 
     override protected void Update()
@@ -27,7 +37,7 @@ public class Bamboo : CharBase
         base.Update();
 
         // スキル2ボタンの長押しの取得、されていなければ中断
-        if (createPoint == null) return;
+        if (createPoint == null || holdAction == null) return;
 
         // 壁を生成する位置の算出
         holdPer = holdAction.GetTimeoutCompletionPercentage();
@@ -80,16 +90,24 @@ public class Bamboo : CharBase
 
     override public void Skill2(InputAction.CallbackContext ctx)
     {
-        if (!CanUseSkill2) return;
-
         if (ctx.performed)
         {
+            // 使えない時と、二重生成は無視
+            if (!CanUseSkill2 || createPoint != null) return;
+
+            // 入力を受けたこのプレイヤー自身のアクションを使う
+            holdAction = ctx.action;
             createPoint = Instantiate(createPointPrefab);
         }
         else if (ctx.canceled)
         {
+            // 長押しが成立していなければ何もしない（createPointが無い時のエラー防止）
+            if (createPoint == null) return;
+
             StartCoroutine(CreateWall(createPoint.transform.position));
             Destroy(createPoint);
+            createPoint = null;
+            holdAction = null;
 
             rigid += data.skill_2_rigid;
             cooltime[(int)SkillName.Skill2].SetCooltime();
@@ -102,15 +120,20 @@ public class Bamboo : CharBase
         Vector3 perpendicular = new Vector3(-direction.y, direction.x).normalized;
 
         // 中央
-        Destroy(Instantiate(wall, center, Quaternion.identity), 2.0f);
+        Destroy(Instantiate(wall, center, Quaternion.identity), DESTROY_TIME);
         yield return new WaitForSeconds(0.1f);
 
         // 左右に2個ずつ
         for (int i = 1; i <= 2; i++)
         {
-            Destroy(Instantiate(wall, center + perpendicular * 0.8f * i, Quaternion.identity), 2.0f);
-            Destroy(Instantiate(wall, center - perpendicular * 0.8f * i, Quaternion.identity), 2.0f);
+            Destroy(Instantiate(wall, center + perpendicular * 0.8f * i, Quaternion.identity), DESTROY_TIME);
+            Destroy(Instantiate(wall, center - perpendicular * 0.8f * i, Quaternion.identity), DESTROY_TIME);
             yield return new WaitForSeconds(0.1f);
         }
+    }
+
+    public override Sprite GetDefaultImage()
+    {
+        return bamboo_default;
     }
 }
