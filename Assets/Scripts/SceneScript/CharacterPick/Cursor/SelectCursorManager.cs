@@ -62,7 +62,6 @@ public class SelectCursorManager : MonoBehaviour
         }
 
         audioSource = GetComponent<AudioSource>();
-        NEXT_SCENE = SceneName.BATTLE_PVP;
     }
 
     void DisplayReady()
@@ -80,32 +79,60 @@ public class SelectCursorManager : MonoBehaviour
     {
         if (cursorObj.Count(x => x.Interact) == PLAYER_COUNT)
         {
-            CharId[] num = new CharId[PLAYER_COUNT];
-
-            for (int i = 0; i < PLAYER_COUNT; i++)
+            if (PLAYER_COUNT == 2)
             {
+                CharId[] num = new CharId[PLAYER_COUNT];
+
+                for (int i = 0; i < PLAYER_COUNT; i++)
+                {
+                    // カーソルが対象としているアイコンからIDを取得
+                    num[i] = cursorObj[i].SelectingCharacterID;
+
+                    // ランダムなら抽選
+                    if (num[i] == CharId.random)
+                    {
+                        num[i] = (CharId)Random.Range(
+                            0,
+                            (int)CharId.random
+                        );
+                    }
+                }
+
+                // スタティック変数に代入
+                PlayerPick.pick = num;
+
+                Debug.Log(num[0] + " / " + num[1]);
+
+                // シーン切り替え
+                StartCoroutine(
+                    WaitAndLoadScene(audioAssets.SelectSE, NEXT_SCENE)
+                );
+            }
+            else
+            {
+                CharId num;
+
                 // カーソルが対象としているアイコンからIDを取得
-                num[i] = cursorObj[i].SelectingCharacterID;
+                num = cursorObj[0].SelectingCharacterID;
 
                 // ランダムなら抽選
-                if (num[i] == CharId.random)
+                if (num == CharId.random)
                 {
-                    num[i] = (CharId)Random.Range(
+                    num = (CharId)Random.Range(
                         0,
                         (int)CharId.random
                     );
+
                 }
+
+                // スタティック変数に代入
+                PVESelectedCharId.id = num;
+
+                // シーン切り替え
+                StartCoroutine(
+                    WaitAndLoadScene(audioAssets.SelectSE, NEXT_SCENE)
+                );
             }
-
-            // スタティック変数に代入
-            PlayerPick.pick = num;
-
-            Debug.Log(num[0] + " / " + num[1]);
-
-            // シーン切り替え
-            StartCoroutine(
-                WaitAndLoadScene(audioAssets.SelectSE, NEXT_SCENE)
-            );
 
             return;
         }
