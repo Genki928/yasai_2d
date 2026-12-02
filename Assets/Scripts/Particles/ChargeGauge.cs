@@ -18,8 +18,7 @@ public class ChargeGauge : MonoBehaviour
     float targetCharge = 0.75f;
 
     [Header("◇キャラクターセレクト")]
-    [SerializeField]
-    CharacterSelectManagerBase selectManager;
+    //CharacterSelectManagerBase selectManager;
 
     [Header("◇効果音")]
     [SerializeField] AudioSource audioSource;
@@ -35,14 +34,14 @@ public class ChargeGauge : MonoBehaviour
     {
         if (isTransitioning) return;
 
-        // プレイヤーが決定中なら入力を受け付けない
-        if (selectManager != null &&
-            !selectManager.IsNoPlayerReady)
-        {
-            chargeValue = 0f;
-            fillImage.fillAmount = 0f;
-            return;
-        }
+        //// プレイヤーが決定中なら入力を受け付けない
+        //if (selectManager != null &&
+        //    !selectManager.IsNoPlayerReady)
+        //{
+        //    chargeValue = 0f;
+        //    fillImage.fillAmount = 0f;
+        //    return;
+        //}
 
         // 入力チェック
         bool isPressed = IsChargeButtonPressed();
