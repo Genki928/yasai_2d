@@ -29,9 +29,18 @@
 //    [Header("▼ Signboard")]
 //    //protected Signboard signboard;
 
+<<<<<<< HEAD
 //    // --- 定数 --- //
 //    protected int PLAYER_COUNT = 1;
 //    protected string NEXT_SCENE = "";
+=======
+
+    // 決定中のプレイヤー人数が0人か
+    public bool IsNoPlayerReady => cursor.Count(n => n.Interact) == 0;
+    // --- 定数 --- //
+    protected int PLAYER_COUNT = 1;
+    protected string NEXT_SCENE = "";
+>>>>>>> fd85422 (no message)
 
 //    protected virtual void Start()
 //    {
@@ -85,12 +94,21 @@
 //        // 入力中じゃなければ中断
 //        if (!ctx.performed) return;
 
+<<<<<<< HEAD
 //        // いずれのプレイヤーも決定中じゃなければ、タイトルへ戻る
 //        if (cursor.Count(n => n.Interact) == 0)
 //        {
 //            StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
 //            return;
 //        }
+=======
+        // いずれのプレイヤーも決定中じゃなければ、タイトルへ戻る
+        if (cursor.Count(n => n.Interact) == 0)
+        {
+            //StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
+            return;
+        }
+>>>>>>> fd85422 (no message)
 
 //        Ready(false);
 
