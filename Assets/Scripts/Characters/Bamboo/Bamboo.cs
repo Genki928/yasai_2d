@@ -20,6 +20,16 @@ public class Bamboo : CharBase
     override protected void Start()
     {
         base.Start();
+
+        // 1と2の確認
+        Debug.Log($"Bamboo default = {(bamboo_default == null ? "null" : bamboo_default.name)}");
+
+        // 3の対策（他キャラと同じように代入しておく）
+        sprite = GetComponent<SpriteRenderer>();
+
+        // 未設定なら開始時の画像で代用
+        if (bamboo_default == null && sprite != null)
+            bamboo_default = sprite.sprite;
     }
 
     override protected void Update()

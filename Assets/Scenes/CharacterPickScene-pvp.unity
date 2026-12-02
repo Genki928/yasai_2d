@@ -1922,6 +1922,14 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4707102964198317625, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
+      propertyPath: data.lore
+      value: 
+      objectReference: {fileID: 11400000, guid: f4b4e716149269545a0ea07dc4dd0aa1, type: 2}
+    - target: {fileID: 4707102964198317625, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
+      propertyPath: data.size.x
+      value: 900
+      objectReference: {fileID: 0}
+    - target: {fileID: 4707102964198317625, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
       propertyPath: 'icons.Array.data[0]'
       value: 
       objectReference: {fileID: 1909123893}
@@ -1929,6 +1937,10 @@ PrefabInstance:
       propertyPath: 'icons.Array.data[1]'
       value: 
       objectReference: {fileID: 152824156}
+    - target: {fileID: 4707102964198317625, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
+      propertyPath: data.interactedSprite
+      value: 
+      objectReference: {fileID: 6946302874603371762, guid: 2293bf68f58eb0b48af2541b56d0a2f0, type: 3}
     - target: {fileID: 4884599716596106737, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
