@@ -118,16 +118,16 @@ MonoBehaviour:
   se_low: {fileID: 8300000, guid: c3ec62ca64c77e54d931fe4a2b80a0c3, type: 3}
   se_high: {fileID: 8300000, guid: 9579f2e1a90afa248a5f6ae6609ed277, type: 3}
   CTSound: {fileID: 8300000, guid: 8bb75693643806d478f557037820d378, type: 3}
-  dash_se: {fileID: 8300000, guid: 6b86bf8af024f7d4a9894b59048fc879, type: 3}
+  dash_se: {fileID: 8300000, guid: 514afbb96d09ea54490962cb68d9ada0, type: 3}
   flash_color: {r: 1, g: 1, b: 1, a: 1}
   flash_duration: 0.5
   audioSource: {fileID: 0}
   sprite: {fileID: 0}
   spear: {fileID: 7542338002247780186, guid: 205178f843d96cc47b4eeed30afe2b4e, type: 3}
   wall: {fileID: 3039591459505138851, guid: 422c7e7c0a8b148409dfaaacdd69d842, type: 3}
-  hold: {fileID: 6566573281922820664, guid: fc12df9124a60c5449374add4d5e3276, type: 3}
   createPointPrefab: {fileID: 5607859952205750569, guid: ebf10e5f2de97424297213363ff4093f, type: 3}
-  MAX_DISTANCE: 5
+  MAX_DISTANCE: 2
+  DESTROY_TIME: 10
 --- !u!114 &79983851847183952
 MonoBehaviour:
   m_ObjectHideFlags: 0
