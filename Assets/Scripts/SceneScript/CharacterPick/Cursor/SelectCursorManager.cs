@@ -87,17 +87,17 @@ public class SelectCursorManager : MonoBehaviour
 
     void CancelCheck()
     {
-<<<<<<< HEAD
-        //if (cursorObj.Count(x => x.Interact) == 0)
-        //{
-        //    StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
-        //}
-=======
-        if (cursorObj.Count(x => x.Interact) == 0)
-        {
-            //StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
-        }
->>>>>>> 96e7b6a (backにチャージを付けた)
+//<<<<<<< HEAD
+//        //if (cursorObj.Count(x => x.Interact) == 0)
+//        //{
+//        //    StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
+//        //}
+//=======
+//        if (cursorObj.Count(x => x.Interact) == 0)
+//        {
+//            //StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
+//        }
+//>>>>>>> 96e7b6a (backにチャージを付けぁE
     }
 
     IEnumerator WaitAndLoadScene(AudioClip clip, string sceneName)
