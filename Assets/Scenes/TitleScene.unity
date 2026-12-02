@@ -696,11 +696,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TitleManager
   arrow_max: 1
   arrow_min: 0
-  timer: 0
+  autoTransitionTime: 20
   se:
   - {fileID: 8300000, guid: 49d0744f20e5a2646acf4136e8ac6faa, type: 3}
   - {fileID: 8300000, guid: 2477cbf322039434689f9c8000cfb042, type: 3}
   audioSource: {fileID: 0}
+  trainingSceneName: TOREMO
+  konamiSe: {fileID: 0}
 --- !u!4 &605413334
 Transform:
   m_ObjectHideFlags: 0

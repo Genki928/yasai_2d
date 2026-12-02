@@ -291,12 +291,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 737972734453960174}
     m_Modifications:
     - target: {fileID: 4464193409086465888, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464193409086465888, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464193409086465888, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4464193409086465888, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 3.03
       objectReference: {fileID: 0}
     - target: {fileID: 4464193409086465888, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -329,6 +337,30 @@ PrefabInstance:
     - target: {fileID: 4464193409086465888, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896120039809548946, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
+      propertyPath: m_Size.x
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896120039809548946, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
+      propertyPath: m_Size.y
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896120039809548946, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 956ea7e6b6fd4164f8569dfeb74142b5, type: 3}
+    - target: {fileID: 5896120039809548946, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896120039809548946, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 433740513
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896120039809548946, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7166223521394028562, guid: fdd5316be841e5845b568c3b0304b11f, type: 3}
       propertyPath: m_Name

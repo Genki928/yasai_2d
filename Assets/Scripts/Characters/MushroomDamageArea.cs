@@ -27,6 +27,11 @@ public class MushroomDamageArea : MonoBehaviour
     {
         ownerId = id;
         this.damage = damage;
+
+        //子に設定している矢印にIDを伝える
+        ArrowIndicator arrow = GetComponentInChildren<ArrowIndicator>(true);
+        if (arrow != null)
+            arrow.SetOwner(id);
     }
 
     private void OnTriggerStay2D(Collider2D col)
@@ -67,8 +72,9 @@ public class MushroomDamageArea : MonoBehaviour
 
         if (character != null)
         {
-            character.MoveSpeed.RemoveEffect((int)CharId.Mushroom);
-            character.MoveSpeed.AddEffect(new(slowValue, slowDuration, (int)CharId.Mushroom));
+            character.MoveSpeed.AddEffect(
+                new (slowValue, slowDuration)
+            );
         }
 
         // ダメージ
