@@ -1,12 +1,13 @@
 ﻿using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class SelectCursor : MonoBehaviour
 {
     public bool Interact => interact;
     public CharId SelectingCharacterID => icon.CharacterData.Id;
-    [SerializeField] Model model;
+    Model model;
     IconSelecter icon;
     bool interact = false;
     [SerializeField] CharacterSelectAA audioAssets;
@@ -14,7 +15,8 @@ public class SelectCursor : MonoBehaviour
     int id;
 
     [Header("▼ Signboard")]
-    protected Signboard signboard;
+    GameObject signboard;
+    bool isDisplaySignboard = false;
 
     public event Action OnInteract;
     public event Action OnCancel;
@@ -22,12 +24,15 @@ public class SelectCursor : MonoBehaviour
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        Draw();
     }
 
-    public void Init(IconSelecter icon, int id)
+    public void Init(IconSelecter icon, Model model, GameObject signboard, int id)
     {
         this.icon = icon;
         transform.position = icon.transform.position;
+        this.model = model;
+        this.signboard = signboard;
         id = 0;
     }
 
@@ -36,14 +41,14 @@ public class SelectCursor : MonoBehaviour
         if (!ctx.performed) return;
 
         // 入力中じゃなければ中断
-        if (signboard.GetOption(id)) return;
+        //if (signboard.GetOption(id)) return;
 
         // 入力を真に切り替える
         OnInteract?.Invoke();
         interact = true;
 
         // カーソルの描画
-        //Draw(id);
+        Draw();
 
         // SEの再生
         audioSource.PlayOneShot(audioAssets.SelectSE);
@@ -59,7 +64,7 @@ public class SelectCursor : MonoBehaviour
         interact = false;
 
         // カーソルの描画
-        //Draw();
+        Draw();
 
         // SEの再生
         audioSource.PlayOneShot(audioAssets.CancelSE);
@@ -121,10 +126,10 @@ public class SelectCursor : MonoBehaviour
         icon = nextIcon;
 
         // カーソルの描画
-        //Draw();
+        Draw();
 
         // SEの再生
-        //audioSource.PlayOneShot(audioAssets.CursorMoveSE);
+        audioSource.PlayOneShot(audioAssets.CursorMoveSE);
     }
 
     void Draw()
@@ -144,4 +149,44 @@ public class SelectCursor : MonoBehaviour
         var cur = icon.CharacterData;
         model.model.sprite = (interact) ? cur.InteractedSprite : cur.Sprite;
     }
+
+    public void ToggleDoDisplaySignboard(InputAction.CallbackContext ctx)
+    {
+        signboard.gameObject.SetActive(!isDisplaySignboard);
+        audioSource.PlayOneShot(audioAssets.DisplaySignboardSE);
+    }
+}
+
+[Serializable]
+public class Model
+{
+    public Image model;
+    public Text name;
+    public Text skill1;
+    public Text lore1;
+    public Text skill2;
+    public Text lore2;
+}
+
+public static class PVESelectedCharId
+{
+    public static CharId id = CharId.Corn;
+}
+
+public static class PlayerPick
+{
+    public static CharId[] pick = new CharId[2] { CharId.Corn, CharId.Corn };
+}
+
+public enum CharId
+{
+    Carrot = 0,
+    RedPepper = 1,
+    Leek = 2,
+    Corn = 3,
+    WaterMelon = 4,
+    Mushroom = 5,
+    Cabbage = 6,
+    Bamboo = 7,
+    random = 8,
 }

@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &93535376 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4052837245812474053, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
+  m_PrefabInstance: {fileID: 140470900}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1001 &140470900
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -315,6 +326,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &470115795 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9049834906563382136, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
+  m_PrefabInstance: {fileID: 591995507}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!114 &527940899 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7152099866274613688, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
+  m_PrefabInstance: {fileID: 140470900}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1001 &591995507
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -553,6 +586,28 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &896045554 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4052837245812474053, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
+  m_PrefabInstance: {fileID: 591995507}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!114 &1001930331 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2803690920089666053, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
+  m_PrefabInstance: {fileID: 591995507}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1 &1078163183
 GameObject:
   m_ObjectHideFlags: 0
@@ -757,6 +812,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1178367707 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9049834906563382136, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
+  m_PrefabInstance: {fileID: 140470900}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1 &1224603754
 GameObject:
   m_ObjectHideFlags: 0
@@ -1046,6 +1112,9 @@ MonoBehaviour:
   _signboard:
   - {fileID: 1302359065}
   - {fileID: 2105971945}
+  _isDisplaySignboard: 
+  _characterSelectManager: {fileID: 0}
+  _audioSource: {fileID: 0}
   _audioClip: {fileID: 8300000, guid: bf2fd588f3f3e0d41a648f2f186444f4, type: 3}
 --- !u!114 &1224603761
 MonoBehaviour:
@@ -1065,6 +1134,22 @@ MonoBehaviour:
   firstIcon:
   - {fileID: 4096264478434804781}
   - {fileID: 1909123893}
+  model:
+  - model: {fileID: 3465179786902806164}
+    name: {fileID: 1394810176}
+    skill1: {fileID: 1507268673}
+    lore1: {fileID: 896045554}
+    skill2: {fileID: 1001930331}
+    lore2: {fileID: 470115795}
+  - model: {fileID: 2705634860650116551}
+    name: {fileID: 761300059}
+    skill1: {fileID: 527940899}
+    lore1: {fileID: 93535376}
+    skill2: {fileID: 1521099557}
+    lore2: {fileID: 1178367707}
+  signboard:
+  - {fileID: 1302359065}
+  - {fileID: 2105971945}
   audioAssets: {fileID: 11400000, guid: d8626214e3496f245be488af10390298, type: 2}
 --- !u!1 &1302359065 stripped
 GameObject:
@@ -1166,6 +1251,28 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
   m_EffectDistance: {x: 5, y: -5}
   m_UseGraphicAlpha: 1
+--- !u!114 &1507268673 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7152099866274613688, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
+  m_PrefabInstance: {fileID: 591995507}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!114 &1521099557 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2803690920089666053, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}
+  m_PrefabInstance: {fileID: 140470900}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1 &1545245616
 GameObject:
   m_ObjectHideFlags: 0

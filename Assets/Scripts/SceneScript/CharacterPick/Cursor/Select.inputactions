@@ -59,6 +59,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Signboard",
+                    "type": "Button",
+                    "id": "b9adac7a-25b4-41f4-b75e-878482dc386a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -153,7 +162,7 @@
                 {
                     "name": "",
                     "id": "c97f4321-4387-4053-a444-a07a9fec43da",
-                    "path": "<Gamepad>/buttonEast",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -164,11 +173,22 @@
                 {
                     "name": "",
                     "id": "e4d80898-2ab6-4e17-b992-20e4a1f02e9e",
-                    "path": "<Gamepad>/buttonSouth",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9b987596-dcc5-41af-a0d2-9d537a5d1f20",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Signboard",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

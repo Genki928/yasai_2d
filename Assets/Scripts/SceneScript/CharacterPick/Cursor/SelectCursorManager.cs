@@ -14,7 +14,10 @@ public class SelectCursorManager : MonoBehaviour
     List<SelectCursor> cursorObj = new();
     [SerializeField] GameObject ui;
     [SerializeField] List<IconSelecter> firstIcon = new();
+    [SerializeField] List<Model> model = new();
+    [SerializeField] List<GameObject> signboard = new();
 
+    [Header("Å• Sound")]
     [SerializeField] CharacterSelectAA audioAssets;
     AudioSource audioSource;
 
@@ -34,7 +37,8 @@ public class SelectCursorManager : MonoBehaviour
             // èâä˙ÉAÉCÉRÉìÇÃê›íË
             cursor.transform.SetParent(ui.transform, false);
             var sc = cursor.GetComponent<SelectCursor>();
-            sc.Init(firstIcon[i], i);
+            sc.Init(firstIcon[i], model[i], signboard[i], i);
+            cursorObj.Add(sc);
 
             //
             sc.OnInteract += InteractCheck;

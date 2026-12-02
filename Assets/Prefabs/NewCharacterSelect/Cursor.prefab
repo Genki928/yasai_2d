@@ -91,13 +91,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25ae23bda4739ef44a42e7d83002c9a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectCursor
-  model:
-    model: {fileID: 0}
-    name: {fileID: 0}
-    skill1: {fileID: 0}
-    lore1: {fileID: 0}
-    skill2: {fileID: 0}
-    lore2: {fileID: 0}
   audioAssets: {fileID: 11400000, guid: d8626214e3496f245be488af10390298, type: 2}
 --- !u!114 &2782232245397358662
 MonoBehaviour:
@@ -235,6 +228,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: d2da68f2-e3c4-48f5-8f58-92fa8b1ead25
     m_ActionName: 'select/Cancel[/XInputControllerWindows/buttonSouth]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4169396231573679329}
+        m_TargetAssemblyTypeName: SelectCursor, Assembly-CSharp
+        m_MethodName: ToggleDoDisplaySignboard
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: b9adac7a-25b4-41f4-b75e-878482dc386a
+    m_ActionName: 'select/Signboard[/XInputControllerWindows/start,/XInputControllerWindows1/start]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: select

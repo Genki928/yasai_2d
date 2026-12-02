@@ -1,265 +1,231 @@
-using Const;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
+//using Const;
+//using System;
+//using System.Collections;
+//using System.Collections.Generic;
+//using System.Linq;
+//using UnityEngine;
+//using UnityEngine.InputSystem;
+//using UnityEngine.SceneManagement;
+//using UnityEngine.UI;
 
-public class CharacterSelectManagerBase : MonoBehaviour
-{
-    [Header("▼ Cursor")]
-    [SerializeField] protected GameObject cursorPrefab;
-    [SerializeField] protected List<Sprite> cursorSprite = new();
-    [SerializeField] protected List<IconSelecter> baseIcon = new();
-    protected List<CursorData> cursor = new();
-    protected List<GameObject> cursorObj = new();
+//public class CharacterSelectManagerBase : MonoBehaviour
+//{
+//    [Header("▼ Cursor")]
+//    [SerializeField] protected GameObject cursorPrefab;
+//    [SerializeField] protected List<Sprite> cursorSprite = new();
+//    [SerializeField] protected List<IconSelecter> baseIcon = new();
+//    protected List<CursorData> cursor = new();
+//    protected List<GameObject> cursorObj = new();
 
-    [Header("▼ UI")]
-    [SerializeField] protected List<Model> model = new();
-    [SerializeField] protected GameObject readyObj;
+//    [Header("▼ UI")]
+//    [SerializeField] protected List<Model> model = new();
+//    [SerializeField] protected GameObject readyObj;
 
-    [Header("▼ Audio")]
-    [SerializeField] protected CharacterSelectAA audioAssets;
-    protected AudioSource audioSource;
-    protected bool isChangingScene = false; // 二重遷移防止
+//    [Header("▼ Audio")]
+//    [SerializeField] protected CharacterSelectAA audioAssets;
+//    protected AudioSource audioSource;
+//    protected bool isChangingScene = false; // 二重遷移防止
 
-    [Header("▼ Signboard")]
-    protected Signboard signboard;
+//    [Header("▼ Signboard")]
+//    //protected Signboard signboard;
 
-    // --- 定数 --- //
-    protected int PLAYER_COUNT = 1;
-    protected string NEXT_SCENE = "";
+//    // --- 定数 --- //
+//    protected int PLAYER_COUNT = 1;
+//    protected string NEXT_SCENE = "";
 
-    protected virtual void Start()
-    {
-        audioSource = GetComponent<AudioSource>();
-        signboard = GetComponent<Signboard>();
+//    protected virtual void Start()
+//    {
+//        audioSource = GetComponent<AudioSource>();
+//        //signboard = GetComponent<Signboard>();
 
-        // カーソルの初期設定
-        for (int i = 0; i < PLAYER_COUNT; i++)
-        {
-            // 生成
-            cursorObj.Add(Instantiate(cursorPrefab));
-            cursorObj[i].GetComponent<SpriteRenderer>().sprite = cursorSprite[i];
+//        // カーソルの初期設定
+//        for (int i = 0; i < PLAYER_COUNT; i++)
+//        {
+//            // 生成
+//            cursorObj.Add(Instantiate(cursorPrefab));
+//            cursorObj[i].GetComponent<SpriteRenderer>().sprite = cursorSprite[i];
 
-            // 位置と参照先を変更
-            cursorObj[i].transform.position = baseIcon[i].transform.position;
-            cursor.Add(new(baseIcon[i]));
-            Draw(i);
-        }
-    }
+//            // 位置と参照先を変更
+//            cursorObj[i].transform.position = baseIcon[i].transform.position;
+//            cursor.Add(new(baseIcon[i]));
+//            Draw(i);
+//        }
+//    }
 
-    public bool GetReady(int id) { return cursor[id].Interact; }
+//    public bool GetReady(int id) { return cursor[id].Interact; }
 
-    protected virtual int Identification(InputAction.CallbackContext ctx)
-    {
-        // 識別
-        if (Gamepad.all[0] == ctx.control.device) return 0;
-        else return 1;
-    }
+//    protected virtual int Identification(InputAction.CallbackContext ctx)
+//    {
+//        // 識別
+//        if (Gamepad.all[0] == ctx.control.device) return 0;
+//        else return 1;
+//    }
 
-    public virtual void Interact(InputAction.CallbackContext ctx)
-    {
-        // 入力を真に切り替える
-        var id = Identification(ctx);
-        if (signboard.GetOption(id)) return;
+//    public virtual void Interact(InputAction.CallbackContext ctx)
+//    {
+//        // 入力を真に切り替える
+//        var id = Identification(ctx);
+//        if (signboard.GetOption(id)) return;
 
-        cursor[id].SetInteract(true);
+//        cursor[id].SetInteract(true);
 
-        // カーソルの描画
-        Draw(id);
-        if (cursor.Count(n => n.Interact) == PLAYER_COUNT)
-        {
-            Ready(true);
-        }
+//        // カーソルの描画
+//        Draw(id);
+//        if (cursor.Count(n => n.Interact) == PLAYER_COUNT)
+//        {
+//            Ready(true);
+//        }
 
-        // SEの再生
-        audioSource.PlayOneShot(audioAssets.SelectSE);
-    }
+//        // SEの再生
+//        audioSource.PlayOneShot(audioAssets.SelectSE);
+//    }
 
-    public virtual void Cancel(InputAction.CallbackContext ctx)
-    {
-        // 入力中じゃなければ中断
-        if (!ctx.performed) return;
+//    public virtual void Cancel(InputAction.CallbackContext ctx)
+//    {
+//        // 入力中じゃなければ中断
+//        if (!ctx.performed) return;
 
-        // いずれのプレイヤーも決定中じゃなければ、タイトルへ戻る
-        if (cursor.Count(n => n.Interact) == 0)
-        {
-            StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
-            return;
-        }
+//        // いずれのプレイヤーも決定中じゃなければ、タイトルへ戻る
+//        if (cursor.Count(n => n.Interact) == 0)
+//        {
+//            StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
+//            return;
+//        }
 
-        Ready(false);
+//        Ready(false);
 
-        // 入力を偽に切り替える
-        var id = Identification(ctx);
-        cursor[id].SetInteract(false);
+//        // 入力を偽に切り替える
+//        var id = Identification(ctx);
+//        cursor[id].SetInteract(false);
 
-        // カーソルの描画
-        Draw(id);
+//        // カーソルの描画
+//        Draw(id);
 
-        // SEの再生
-        audioSource.PlayOneShot(audioAssets.CancelSE);
-    }
+//        // SEの再生
+//        audioSource.PlayOneShot(audioAssets.CancelSE);
+//    }
 
-    public void CursorMoveRight(InputAction.CallbackContext ctx)
-    {
-        // 入力中じゃなければ中断
-        if (!ctx.performed) return;
+//    public void CursorMoveRight(InputAction.CallbackContext ctx)
+//    {
+//        // 入力中じゃなければ中断
+//        if (!ctx.performed) return;
 
-        // 決定中なら中断
-        var id = Identification(ctx);
-        if (cursor[id].Interact) return;
+//        // 決定中なら中断
+//        var id = Identification(ctx);
+//        if (cursor[id].Interact) return;
 
-        // カーソルを移動
-        CursorMove(DIRECT.RIGHT, id);
-    }
+//        // カーソルを移動
+//        CursorMove(DIRECT.RIGHT, id);
+//    }
 
-    public void CursorMoveLeft(InputAction.CallbackContext ctx)
-    {
-        // 入力中じゃなければ中断
-        if (!ctx.performed) return;
+//    public void CursorMoveLeft(InputAction.CallbackContext ctx)
+//    {
+//        // 入力中じゃなければ中断
+//        if (!ctx.performed) return;
 
-        // 決定中なら中断
-        var id = Identification(ctx);
-        if (cursor[id].Interact) return;
+//        // 決定中なら中断
+//        var id = Identification(ctx);
+//        if (cursor[id].Interact) return;
 
-        // カーソルを移動
-        CursorMove(DIRECT.LEFT, id);
-    }
+//        // カーソルを移動
+//        CursorMove(DIRECT.LEFT, id);
+//    }
 
-    public void CursorMoveUp(InputAction.CallbackContext ctx)
-    {
-        // 入力中じゃなければ中断
-        if (!ctx.performed) return;
+//    public void CursorMoveUp(InputAction.CallbackContext ctx)
+//    {
+//        // 入力中じゃなければ中断
+//        if (!ctx.performed) return;
 
-        // 決定中なら中断
-        var id = Identification(ctx);
-        if (cursor[id].Interact) return;
+//        // 決定中なら中断
+//        var id = Identification(ctx);
+//        if (cursor[id].Interact) return;
 
-        // カーソルを移動
-        CursorMove(DIRECT.UP, id);
-    }
+//        // カーソルを移動
+//        CursorMove(DIRECT.UP, id);
+//    }
 
-    public void CursorMoveDown(InputAction.CallbackContext ctx)
-    {
-        // 入力中じゃなければ中断
-        if (!ctx.performed) return;
+//    public void CursorMoveDown(InputAction.CallbackContext ctx)
+//    {
+//        // 入力中じゃなければ中断
+//        if (!ctx.performed) return;
 
-        // 決定中なら中断
-        var id = Identification(ctx);
-        if (cursor[id].Interact) return;
+//        // 決定中なら中断
+//        var id = Identification(ctx);
+//        if (cursor[id].Interact) return;
 
-        // カーソルを移動
-        CursorMove(DIRECT.DOWN, id);
-    }
+//        // カーソルを移動
+//        CursorMove(DIRECT.DOWN, id);
+//    }
 
-    protected void CursorMove(DIRECT direct, int id)
-    {
-        // カーソルを移動
-        var nextIcon = cursor[id].Icon.Icons[(int)direct];
-        cursorObj[id].transform.position = nextIcon.transform.position;
+//    protected void CursorMove(DIRECT direct, int id)
+//    {
+//        // カーソルを移動
+//        var nextIcon = cursor[id].Icon.Icons[(int)direct];
+//        cursorObj[id].transform.position = nextIcon.transform.position;
 
-        // カーソルの描画
-        cursor[id].SetIcon(nextIcon);
-        Draw(id);
+//        // カーソルの描画
+//        cursor[id].SetIcon(nextIcon);
+//        Draw(id);
 
-        // SEの再生
-        audioSource.PlayOneShot(audioAssets.CursorMoveSE);
-    }
+//        // SEの再生
+//        audioSource.PlayOneShot(audioAssets.CursorMoveSE);
+//    }
 
-    protected virtual void Draw(int id)
-    {
-        // 名前を変更
-        model[id].name.text = cursor[id].Icon.CharacterData.Name;
-        model[id].skill1.text = cursor[id].Icon.CharacterData.Lore.skill1Name;
-        model[id].lore1.text = cursor[id].Icon.CharacterData.Lore.lore1;
-        model[id].skill2.text = cursor[id].Icon.CharacterData.Lore.skill2Name;
-        model[id].lore2.text = cursor[id].Icon.CharacterData.Lore.lore2;
+//    protected virtual void Draw(int id)
+//    {
+//        // 名前を変更
+//        model[id].name.text = cursor[id].Icon.CharacterData.Name;
+//        model[id].skill1.text = cursor[id].Icon.CharacterData.Lore.skill1Name;
+//        model[id].lore1.text = cursor[id].Icon.CharacterData.Lore.lore1;
+//        model[id].skill2.text = cursor[id].Icon.CharacterData.Lore.skill2Name;
+//        model[id].lore2.text = cursor[id].Icon.CharacterData.Lore.lore2;
 
-        // 画像を変更
-        model[id].model.sprite = cursor[id].Icon.CharacterData.Sprite;
-        model[id].model.rectTransform.sizeDelta = cursor[id].Icon.CharacterData.Size;
+//        // 画像を変更
+//        model[id].model.sprite = cursor[id].Icon.CharacterData.Sprite;
+//        model[id].model.rectTransform.sizeDelta = cursor[id].Icon.CharacterData.Size;
 
-        // 決定中かどうかで、変更する画像を切り替える
-        var cur = cursor[id].Icon.CharacterData;
-        model[id].model.sprite = (cursor[id].Interact) ? cur.InteractedSprite : cur.Sprite;
-    }
+//        // 決定中かどうかで、変更する画像を切り替える
+//        var cur = cursor[id].Icon.CharacterData;
+//        model[id].model.sprite = (cursor[id].Interact) ? cur.InteractedSprite : cur.Sprite;
+//    }
 
-    protected IEnumerator WaitAndLoadScene(AudioClip clip, string sceneName)
-    {
-        audioSource.PlayOneShot(clip);
-        yield return new WaitForSeconds(clip.length);
-        SceneManager.LoadScene(sceneName);
-    }
+//    protected IEnumerator WaitAndLoadScene(AudioClip clip, string sceneName)
+//    {
+//        audioSource.PlayOneShot(clip);
+//        yield return new WaitForSeconds(clip.length);
+//        SceneManager.LoadScene(sceneName);
+//    }
 
-    protected void Ready(bool ready)
-    {
-        readyObj.SetActive(ready);
-    }
+//    protected void Ready(bool ready)
+//    {
+//        readyObj.SetActive(ready);
+//    }
 
-    protected class CursorData
-    {
-        // --- プロパティ --- //
-        public IconSelecter Icon => icon;
-        public bool Interact => interact;
+//    protected class CursorData
+//    {
+//        // --- プロパティ --- //
+//        public IconSelecter Icon => icon;
+//        public bool Interact => interact;
 
-        // --- フィールド --- //
-        IconSelecter icon;
-        bool interact = false;
+//        // --- フィールド --- //
+//        IconSelecter icon;
+//        bool interact = false;
 
-        // --- コンストラクタ --- //
-        public CursorData(IconSelecter baseIcon)
-        {
-            icon = baseIcon;
-        }
+//        // --- コンストラクタ --- //
+//        public CursorData(IconSelecter baseIcon)
+//        {
+//            icon = baseIcon;
+//        }
 
-        // --- メソッド --- //
-        public void SetIcon(IconSelecter icon)
-        {
-            this.icon = icon;
-        }
+//        // --- メソッド --- //
+//        public void SetIcon(IconSelecter icon)
+//        {
+//            this.icon = icon;
+//        }
 
-        public void SetInteract(bool interact)
-        {
-            this.interact = interact;
-        }
-    }
-}
-
-[Serializable]
-public class Model
-{
-    public Image model;
-    public Text name;
-    public Text skill1;
-    public Text lore1;
-    public Text skill2;
-    public Text lore2;
-}
-
-public static class PVESelectedCharId
-{
-    public static CharId id = CharId.Corn;
-}
-
-public static class PlayerPick
-{
-    public static CharId[] pick = new CharId[2] { CharId.Corn, CharId.Corn };
-}
-
-public enum CharId
-{
-    Carrot = 0,
-    RedPepper = 1,
-    Leek = 2,
-    Corn = 3,
-    WaterMelon = 4,
-    Mushroom = 5,
-    Cabbage = 6,
-    Bamboo = 7,
-    random = 8,
-}
+//        public void SetInteract(bool interact)
+//        {
+//            this.interact = interact;
+//        }
+//    }
+//}

@@ -15,3 +15,4 @@ MonoBehaviour:
   CursorMoveSE: {fileID: 8300000, guid: 49d0744f20e5a2646acf4136e8ac6faa, type: 3}
   CancelSE: {fileID: 8300000, guid: f3a26dd2c4a665f44aaf25227d5d0133, type: 3}
   SelectSE: {fileID: 8300000, guid: 2477cbf322039434689f9c8000cfb042, type: 3}
+  DisplaySignboardSE: {fileID: 8300000, guid: bf2fd588f3f3e0d41a648f2f186444f4, type: 3}
