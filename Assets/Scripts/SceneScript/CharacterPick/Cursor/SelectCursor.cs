@@ -19,6 +19,7 @@ public class SelectCursor : MonoBehaviour
     bool isDisplaySignboard = false;
 
     public event Action OnInteract;
+    public event Action OnReady;
     public event Action OnCancel;
 
     void Start()
@@ -46,6 +47,7 @@ public class SelectCursor : MonoBehaviour
         // 入力を真に切り替える
         OnInteract?.Invoke();
         interact = true;
+        OnReady?.Invoke();
 
         // カーソルの描画
         Draw();
@@ -62,6 +64,7 @@ public class SelectCursor : MonoBehaviour
         // 入力を偽に切り替える
         OnCancel?.Invoke();
         interact = false;
+        OnReady?.Invoke();
 
         // カーソルの描画
         Draw();
@@ -152,7 +155,8 @@ public class SelectCursor : MonoBehaviour
 
     public void ToggleDoDisplaySignboard(InputAction.CallbackContext ctx)
     {
-        signboard.gameObject.SetActive(!isDisplaySignboard);
+        isDisplaySignboard = !isDisplaySignboard;
+        signboard.gameObject.SetActive(isDisplaySignboard);
         audioSource.PlayOneShot(audioAssets.DisplaySignboardSE);
     }
 }

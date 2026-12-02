@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Const;
+using UnityEngine.UI;
 
 public class SelectCursorManager : MonoBehaviour
 {
@@ -16,12 +17,14 @@ public class SelectCursorManager : MonoBehaviour
     [SerializeField] List<IconSelecter> firstIcon = new();
     [SerializeField] List<Model> model = new();
     [SerializeField] List<GameObject> signboard = new();
+    [SerializeField] List<Sprite> sprite = new();
+    [SerializeField] GameObject readyText;
 
     [Header("Бе Sound")]
     [SerializeField] CharacterSelectAA audioAssets;
     AudioSource audioSource;
 
-    protected string NEXT_SCENE = "";
+    [SerializeField] string NEXT_SCENE = "";
 
     void Start()
     {
@@ -43,8 +46,18 @@ public class SelectCursorManager : MonoBehaviour
             //
             sc.OnInteract += InteractCheck;
             sc.OnCancel += CancelCheck;
+            sc.OnReady += DisplayReady;
+
+            cursor.GetComponent<Image>().sprite = sprite[i];
         }
         audioSource = GetComponent<AudioSource>();
+        NEXT_SCENE = SceneName.BATTLE_PVP;
+    }
+
+    void DisplayReady()
+    {
+        Debug.Log(cursorObj.Count(x => x.Interact) == PLAYER_COUNT);
+        readyText.SetActive(cursorObj.Count(x => x.Interact) == PLAYER_COUNT);
     }
 
     void InteractCheck()
@@ -74,10 +87,10 @@ public class SelectCursorManager : MonoBehaviour
 
     void CancelCheck()
     {
-        if (cursorObj.Count(x => x.Interact) == 0)
-        {
-            StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
-        }
+        //if (cursorObj.Count(x => x.Interact) == 0)
+        //{
+        //    StartCoroutine(WaitAndLoadScene(audioAssets.CancelSE, SceneName.TITLE));
+        //}
     }
 
     IEnumerator WaitAndLoadScene(AudioClip clip, string sceneName)
