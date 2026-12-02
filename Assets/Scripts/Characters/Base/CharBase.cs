@@ -340,7 +340,7 @@ public class CharBase : MonoBehaviour, IBurst
         audioSource.PlayOneShot(CTSound);
     }
 
-    void OnDestroy()
+    protected virtual void OnDestroy()
     {
         foreach (var ct in cooltime)
             ct.OnCooltimeCharged -= PlayCooltimeChargedSound;

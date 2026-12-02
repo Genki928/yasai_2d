@@ -124,7 +124,8 @@ MonoBehaviour:
   sprite: {fileID: 0}
   dps_window: 5
   combat_timeout: 3
-  info_text: {fileID: 8678182085835445535}
+  info_text: {fileID: 0}
+  info_font: {fileID: 12800000, guid: 3ccca86be03c5384f9c9ed918ebc7ae3, type: 3}
 --- !u!82 &7424236577238285367
 AudioSource:
   m_ObjectHideFlags: 0

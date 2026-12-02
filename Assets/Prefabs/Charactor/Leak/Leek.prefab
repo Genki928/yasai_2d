@@ -124,7 +124,7 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   sprite: {fileID: 0}
   collision: {fileID: 4175897494506351822, guid: 4ba9f983ad34b8b4ca91e7f135e10d36, type: 3}
-  skill1Damage: 10
+  skill1Damage: 15
   se1: {fileID: 8300000, guid: fb765604af2755b429293b35df950426, type: 3}
   slashDistance: 1.5
   slashAttackScale: {x: 3, y: 0.3}

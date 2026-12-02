@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
-using TMPro;
+﻿
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// DPSチェック・最大一撃ダメージ計測用のサンドバッグ。
@@ -12,10 +13,16 @@ public class SandBag : CharBase
     [Header("◇サンドバッグ設定")]
     [Tooltip("直近何秒間のダメージでDPSを出すか")]
     [SerializeField] float dps_window = 5f;
+
     [Tooltip("最後の被弾から何秒で戦闘終了(計測停止)とするか。次の被弾で自動リセット")]
     [SerializeField] float combat_timeout = 3f;
-    [Tooltip("結果表示用テキスト(未設定ならConsoleに出力のみ)")]
-    [SerializeField] TMP_Text info_text;
+
+    [Header("◇UI設定")]
+    [Tooltip("結果表示用のLegacy Text")]
+    [SerializeField] Text info_text;
+
+    [Tooltip("表示フォント")]
+    [SerializeField] Font info_font;
 
     // ----- 計測データ ----- //
     readonly Queue<(float time, int value)> hit_log = new();
@@ -48,10 +55,14 @@ public class SandBag : CharBase
         get
         {
             if (!in_combat) return 0f;
+
             float elapsed = Time.time - first_hit_time;
             float span = Mathf.Min(dps_window, Mathf.Max(elapsed, 0.1f));
+
             int sum = 0;
-            foreach (var h in hit_log) sum += h.value;
+            foreach (var h in hit_log)
+                sum += h.value;
+
             return sum / span;
         }
     }
@@ -63,13 +74,19 @@ public class SandBag : CharBase
         audioSource = GetComponent<AudioSource>();
         sprite = GetComponent<SpriteRenderer>();
 
-        // プレイヤーのidと被らない値にする(攻撃側が id で自分を除外しているため)
+        // プレイヤーのidと被らない値にする
         id = 99;
-        //シイタケの毒沼用
-        moveSpeed = new(0.0f); // State[Speed]を参照する攻撃対策
+
+        // シイタケの毒沼用
+        moveSpeed = new(0.0f);
 
         // ノックバックで動かないようにする
-        if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
+        if (rb != null)
+            rb.bodyType = RigidbodyType2D.Kinematic;
+
+        // フォントを適用
+        if (info_text != null && info_font != null)
+            info_text.font = info_font;
 
         RefreshUI();
     }
@@ -84,11 +101,12 @@ public class SandBag : CharBase
             while (hit_log.Count > 0 && now - hit_log.Peek().time > dps_window)
                 hit_log.Dequeue();
 
-            // 一定時間被弾が無ければ戦闘終了(結果は表示したまま)
+            // 一定時間被弾が無ければ戦闘終了
             if (now - last_hit_time >= combat_timeout)
             {
                 in_combat = false;
                 hit_log.Clear();
+
                 Debug.Log($"[SandBag] 計測終了 合計:{total_damage} 最大一撃:{max_hit} 平均DPS:{AverageDps:F1} ({hit_count}hit)");
             }
         }
@@ -121,7 +139,9 @@ public class SandBag : CharBase
 
         // 被弾フラッシュ演出(CharBaseのもの)
         StartCoroutine(FlashDamage());
-        if (damage.Type == DamageType.Soundable) PlayDamageSE(value);
+
+        if (damage.Type == DamageType.Soundable)
+            PlayDamageSE(value);
 
         Debug.Log($"[SandBag] {value}ダメージ (最大一撃:{max_hit})");
     }
@@ -140,6 +160,7 @@ public class SandBag : CharBase
         first_hit_time = 0f;
         last_hit_time = 0f;
         in_combat = false;
+
         RefreshUI();
     }
 
@@ -148,10 +169,10 @@ public class SandBag : CharBase
         if (info_text == null) return;
 
         info_text.text =
-            $"MAX_DAMAGE: {max_hit}\n" +
-            $"TOTAL: {total_damage} ({hit_count}hit)\n" +
-            $"NAW_DPS({dps_window:F0}seconds): {WindowDps:F1}\n" +
-            $"AV_DPS: {AverageDps:F1}" +
-            (in_combat ? "" : "\n[stop]");
+            $"最大一撃ダメージ：{max_hit}\n" +
+            $"合計ダメージ：{total_damage}（{hit_count}回）\n" +
+            $"直近{dps_window:F0}秒間のDPS：{WindowDps:F1}\n" +
+            $"平均DPS：{AverageDps:F1}" +
+            (in_combat ? "" : "\n【計測停止中】");
     }
 }

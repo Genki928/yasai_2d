@@ -525,8 +525,10 @@ public class Bamboo : CharBase
         return bamboo_default;
     }
 
-    void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
+
         if (debrisSprite != null)
             Destroy(debrisSprite);
 
