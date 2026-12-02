@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 8908365103356745}
   m_Layer: 3
   m_Name: CornBullet
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 433740513
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1299064349303955867, guid: 5bf712038d9fdb941bb95ff84790f848, type: 3}

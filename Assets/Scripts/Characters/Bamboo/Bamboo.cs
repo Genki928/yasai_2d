@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,55 +6,153 @@ using UnityEngine.InputSystem;
 
 public class Bamboo : CharBase
 {
+    [Header("◇Skill1")]
     [SerializeField] GameObject spear;
+    [SerializeField] AudioClip spearSE;
+
+    [Header("◇Skill2")]
     [SerializeField] GameObject wall;
+
     public Sprite bamboo_default;
 
     // 長押し検知
     [SerializeField] GameObject createPointPrefab;
     GameObject createPoint;
     [SerializeField] float MAX_DISTANCE = 1.0f;
-    InputAction holdAction;      // このプレイヤー自身のスキル2アクション（Skill2で取得）
+    InputAction holdAction;
     float holdPer = 0.0f;
     [SerializeField] float DESTROY_TIME = 10.0f;
+
+    [Header("◇地中潜行")]
+    [SerializeField] float BURROW_DISTANCE = 2.5f;
+    [SerializeField] float BURROW_DOWN_TIME = 0.35f;
+    [SerializeField] float BURROW_WAIT_TIME = 0.25f;
+    [SerializeField] float BURROW_UP_TIME = 0.35f;
+    [SerializeField] AudioClip burrowSE;
+    [SerializeField] AudioClip emergeSE;
+
+    [Header("◇移動先の壁判定")]
+    [SerializeField] float BURROW_CHECK_STEP = 0.05f;
+    [SerializeField] float BURROW_CHECK_SIZE = 0.3f;
+
+    [Header("◇潜行時の変化")]
+    [SerializeField] float BURROW_SCALE_Y = 0.15f;
+    [SerializeField] float EMERGE_SCALE_BONUS = 0.12f;
+
+    [Header("◇潜行エフェクト")]
+    [SerializeField] GameObject emergeEffect;
+    [SerializeField] Vector2 effectOffset = Vector2.zero;
+
+    [Header("◇出現時の土の破片")]
+    [SerializeField] int debrisCount = 10;
+    [SerializeField] float debrisSpeed = 3.5f;
+    [SerializeField] float debrisLifeTime = 0.5f;
+    [SerializeField] float debrisSize = 0.12f;
+    [SerializeField] float debrisUpOffset = 0.15f;
+
+    bool isBurrowing = false;
+
+    // 潜行時の見た目専用オブジェクト
+    Transform visualTransform;
+    SpriteRenderer visualRenderer;
+
+    // 破片用の画像
+    Sprite debrisSprite;
+    Texture2D debrisTexture;
 
     override protected void Start()
     {
         base.Start();
 
-        // 1と2の確認
-        Debug.Log($"Bamboo default = {(bamboo_default == null ? "null" : bamboo_default.name)}");
-
-        // 3の対策（他キャラと同じように代入しておく）
         sprite = GetComponent<SpriteRenderer>();
 
-        // 未設定なら開始時の画像で代用
         if (bamboo_default == null && sprite != null)
             bamboo_default = sprite.sprite;
+
+        CreateBurrowVisual();
+    }
+
+    // 見た目専用オブジェクトを自動生成
+    void CreateBurrowVisual()
+    {
+        if (sprite == null)
+        {
+            Debug.LogWarning("Bamboo: SpriteRendererが見つかりません。");
+            return;
+        }
+
+        GameObject visual = new GameObject("Bamboo_BurrowVisual");
+
+        visualTransform = visual.transform;
+        visualTransform.SetParent(transform, false);
+        visualTransform.localPosition = Vector3.zero;
+        visualTransform.localRotation = Quaternion.identity;
+        visualTransform.localScale = Vector3.one;
+
+        visualRenderer = visual.AddComponent<SpriteRenderer>();
+
+        SyncBurrowVisual();
+
+        sprite.enabled = false;
+        visualRenderer.enabled = true;
+    }
+
+    // 元のSpriteRendererの情報を見た目用に反映
+    void SyncBurrowVisual()
+    {
+        if (sprite == null || visualRenderer == null)
+            return;
+
+        visualRenderer.sprite = sprite.sprite;
+        visualRenderer.flipX = sprite.flipX;
+        visualRenderer.flipY = sprite.flipY;
+
+        visualRenderer.drawMode = sprite.drawMode;
+        visualRenderer.size = sprite.size;
+
+        visualRenderer.sortingLayerID = sprite.sortingLayerID;
+        visualRenderer.sortingOrder = sprite.sortingOrder;
+
+        visualRenderer.sharedMaterial = sprite.sharedMaterial;
+        visualRenderer.maskInteraction = sprite.maskInteraction;
+        visualRenderer.spriteSortPoint = sprite.spriteSortPoint;
+
+        if (!isBurrowing)
+        {
+            visualRenderer.color = sprite.color;
+
+            MaterialPropertyBlock mpb = new MaterialPropertyBlock();
+
+            sprite.GetPropertyBlock(mpb);
+            visualRenderer.SetPropertyBlock(mpb);
+        }
     }
 
     override protected void Update()
     {
         base.Update();
 
-        // スキル2ボタンの長押しの取得、されていなければ中断
-        if (createPoint == null || holdAction == null) return;
+        SyncBurrowVisual();
 
-        // 壁を生成する位置の算出
+        if (createPoint == null || holdAction == null)
+            return;
+
         holdPer = holdAction.GetTimeoutCompletionPercentage();
+
         var distance = holdPer * MAX_DISTANCE;
-        createPoint.transform.position = transform.position + (Vector3)direction * distance;
+
+        createPoint.transform.position =
+            transform.position + (Vector3)direction * distance;
     }
 
     public override void Move(InputAction.CallbackContext ctx)
     {
-        // ベクトルの取得
         vec = ctx.ReadValue<Vector2>();
 
-        // 向きを保存
-        if (vec != new Vector2(0, 0))
+        if (vec != Vector2.zero)
         {
             cursor_obj.Refresh(vec);
+
             if (holdPer == 0.0f)
                 direction = vec;
         }
@@ -63,26 +162,48 @@ public class Bamboo : CharBase
     {
         if (can_control)
         {
-            // 硬直が無ければ移動
             if (rigid == 0 && holdPer == 0.0f)
                 rb.linearVelocity = vec * moveSpeed.Value;
-            // 硬直があれば移動不可
             else
                 rb.linearVelocity = Vector2.zero;
         }
-        else if (burst >= max_burst) rb.linearVelocity = Vector2.zero;
+        else if (burst >= max_burst)
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
     }
 
     override public void Skill1(InputAction.CallbackContext ctx)
     {
-        if (!CanUseSkill1 || !ctx.performed) return;
+        if (!CanUseSkill1 || !ctx.performed)
+            return;
 
-        // 生成
-        var angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90.0f;
-        Vector2 pos = new(transform.position.x, transform.position.y + 0.5f);
-        var obj = Instantiate(spear, pos, Quaternion.Euler(0.0f, 0.0f, angle));
+        if (spearSE != null)
+            audioSource.PlayOneShot(spearSE);
+
+        var angle =
+            Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90.0f;
+
+        Vector2 pos = new(
+            transform.position.x,
+            transform.position.y + 0.5f
+        );
+
+        var obj = Instantiate(
+            spear,
+            pos,
+            Quaternion.Euler(0.0f, 0.0f, angle)
+        );
+
         StartCoroutine(obj.GetComponent<BambooSpear>().Spear(direction));
-        obj.GetComponent<SimpleDamageArea>().Init(id, new(15, DamageType.Soundable), new(0.0f, 0.0f), 0.5f, false);
+
+        obj.GetComponent<SimpleDamageArea>().Init(
+            id,
+            new(15, DamageType.Soundable),
+            new(0.0f, 0.0f),
+            0.5f,
+            false
+        );
 
         rigid += data.skill_1_rigid;
         cooltime[(int)SkillName.Skill1].SetCooltime();
@@ -92,48 +213,324 @@ public class Bamboo : CharBase
     {
         if (ctx.performed)
         {
-            // 使えない時と、二重生成は無視
-            if (!CanUseSkill2 || createPoint != null) return;
+            if (!CanUseSkill2 || createPoint != null)
+                return;
 
-            // 入力を受けたこのプレイヤー自身のアクションを使う
             holdAction = ctx.action;
             createPoint = Instantiate(createPointPrefab);
         }
         else if (ctx.canceled)
         {
-            // 長押しが成立していなければ何もしない（createPointが無い時のエラー防止）
-            if (createPoint == null) return;
+            if (createPoint == null)
+                return;
 
             StartCoroutine(CreateWall(createPoint.transform.position));
+
             Destroy(createPoint);
+
             createPoint = null;
             holdAction = null;
 
             rigid += data.skill_2_rigid;
             cooltime[(int)SkillName.Skill2].SetCooltime();
+
             holdPer = 0.0f;
         }
     }
 
     IEnumerator CreateWall(Vector3 center)
     {
-        Vector3 perpendicular = new Vector3(-direction.y, direction.x).normalized;
+        Vector3 perpendicular =
+            new Vector3(-direction.y, direction.x).normalized;
 
-        // 中央
-        Destroy(Instantiate(wall, center, Quaternion.identity), DESTROY_TIME);
+        Destroy(
+            Instantiate(wall, center, Quaternion.identity),
+            DESTROY_TIME
+        );
+
         yield return new WaitForSeconds(0.1f);
 
-        // 左右に2個ずつ
         for (int i = 1; i <= 2; i++)
         {
-            Destroy(Instantiate(wall, center + perpendicular * 0.8f * i, Quaternion.identity), DESTROY_TIME);
-            Destroy(Instantiate(wall, center - perpendicular * 0.8f * i, Quaternion.identity), DESTROY_TIME);
+            Destroy(
+                Instantiate(
+                    wall,
+                    center + perpendicular * 0.8f * i,
+                    Quaternion.identity
+                ),
+                DESTROY_TIME
+            );
+
+            Destroy(
+                Instantiate(
+                    wall,
+                    center - perpendicular * 0.8f * i,
+                    Quaternion.identity
+                ),
+                DESTROY_TIME
+            );
+
+            // SE再生
+            if (emergeSE != null)
+                audioSource.PlayOneShot(emergeSE);
+
             yield return new WaitForSeconds(0.1f);
         }
+    }
+
+    public override void Dash(InputAction.CallbackContext ctx)
+    {
+        if (!ctx.performed)
+            return;
+
+        if (!CanUseDash || isBurrowing)
+            return;
+
+        // ダッシュ開始時の方向を保存
+        Vector2 burrowDirection = direction.normalized;
+
+        if (burrowDirection == Vector2.zero)
+            burrowDirection = Vector2.right;
+
+        cooltime[(int)SkillName.Dash].SetCooltime();
+
+        StartCoroutine(Burrow(burrowDirection));
+    }
+
+    // 移動先にWallタグのオブジェクトがあるか確認
+    bool IsWallAtPosition(Vector3 position, Vector2 checkSize)
+    {
+        Collider2D[] hits = Physics2D.OverlapBoxAll(
+            position,
+            checkSize,
+            0f
+        );
+
+        foreach (var hit in hits)
+        {
+            if (hit == null)
+                continue;
+
+            // 自分自身は無視
+            if (hit.transform.root == transform.root)
+                continue;
+
+            if (hit.CompareTag("Wall"))
+                return true;
+        }
+
+        return false;
+    }
+
+    // 壁にぶつかる直前までの移動先を取得
+    Vector3 GetBurrowDestination(
+        Vector3 startPosition,
+        Vector2 burrowDirection,
+        Vector2 checkSize
+    )
+    {
+        Vector3 lastSafePosition = startPosition;
+
+        float step = Mathf.Max(BURROW_CHECK_STEP, 0.01f);
+
+        // 少しずつ前方を調べる
+        for (float distance = step;
+             distance <= BURROW_DISTANCE;
+             distance += step)
+        {
+            Vector3 checkPosition = startPosition +
+                (Vector3)(burrowDirection * distance);
+
+            // 壁を検知したら、それ以上進まない
+            if (IsWallAtPosition(checkPosition, checkSize))
+                break;
+
+            // 壁がなければ安全な位置として保存
+            lastSafePosition = checkPosition;
+        }
+
+        // 壁がなければ最大距離まで進む
+        return lastSafePosition;
+    }
+
+    IEnumerator Burrow(Vector2 burrowDirection)
+    {
+        if (visualTransform == null || visualRenderer == null)
+            yield break;
+
+        isBurrowing = true;
+        can_control = false;
+
+        // 移動中の速度を止める
+        rb.linearVelocity = Vector2.zero;
+
+        if (burrowSE != null)
+            audioSource.PlayOneShot(burrowSE);
+
+        // コライダーを取得
+        Collider2D myCollider = GetComponent<Collider2D>();
+
+        // 現在位置を保存
+        Vector3 startPosition = transform.position;
+
+        // 潜行前の見た目を保存
+        Vector3 originalScale = visualTransform.localScale;
+        Vector3 originalLocalPosition = visualTransform.localPosition;
+        Color originalColor = visualRenderer.color;
+
+        // 移動先の判定サイズ
+        Vector2 checkSize = Vector2.one * BURROW_CHECK_SIZE;
+
+        if (myCollider != null)
+        {
+            checkSize = myCollider.bounds.size * BURROW_CHECK_SIZE;
+        }
+
+        // 壁にぶつかる直前まで進める位置を取得
+        Vector3 endPosition = GetBurrowDestination(
+            startPosition,
+            burrowDirection.normalized,
+            checkSize
+        );
+
+        // 潜行開始
+        float timer = 0f;
+
+        while (timer < BURROW_DOWN_TIME)
+        {
+            timer += Time.deltaTime;
+
+            float t = Mathf.Clamp01(timer / BURROW_DOWN_TIME);
+
+            // Y方向だけ縮める
+            float scaleY = Mathf.Lerp(
+                originalScale.y,
+                originalScale.y * BURROW_SCALE_Y,
+                t
+            );
+
+            visualTransform.localScale = new Vector3(
+                originalScale.x,
+                scaleY,
+                originalScale.z
+            );
+
+            // 座標は固定して、地面に沈むように見せる
+            visualTransform.localPosition = originalLocalPosition;
+
+            // 徐々に透明にする
+            Color color = originalColor;
+            color.a = Mathf.Lerp(originalColor.a, 0f, t);
+            visualRenderer.color = color;
+
+            yield return null;
+        }
+
+        // 完全に潜った状態
+        visualRenderer.color = new Color(
+            originalColor.r,
+            originalColor.g,
+            originalColor.b,
+            0f
+        );
+
+        // コライダーを一時的に無効化
+        Collider2D[] colliders = GetComponents<Collider2D>();
+
+        foreach (Collider2D col in colliders)
+            col.enabled = false;
+
+        // 地中を移動
+        transform.position = endPosition;
+
+        // 地中で待機
+        yield return new WaitForSeconds(BURROW_WAIT_TIME);
+
+        // 出現SE
+        if (emergeSE != null)
+            audioSource.PlayOneShot(emergeSE);
+
+        // 出現エフェクト
+        if (emergeEffect != null)
+        {
+            Vector3 effectPosition =
+                transform.position + (Vector3)effectOffset;
+
+            Instantiate(
+                emergeEffect,
+                effectPosition,
+                Quaternion.identity
+            );
+        }
+
+        // コライダーを復活
+        foreach (Collider2D col in colliders)
+            col.enabled = true;
+
+        // 出現開始
+        timer = 0f;
+
+        while (timer < BURROW_UP_TIME)
+        {
+            timer += Time.deltaTime;
+
+            float t = Mathf.Clamp01(timer / BURROW_UP_TIME);
+
+            // EaseOut
+            float ease = 1f - Mathf.Pow(1f - t, 3f);
+
+            // 少し大きく膨らんでから元に戻る
+            float bonus = Mathf.Sin(t * Mathf.PI) * EMERGE_SCALE_BONUS;
+
+            float scaleY = Mathf.Lerp(
+                originalScale.y * BURROW_SCALE_Y,
+                originalScale.y,
+                ease
+            );
+
+            scaleY += originalScale.y * bonus;
+
+            visualTransform.localScale = new Vector3(
+                originalScale.x,
+                scaleY,
+                originalScale.z
+            );
+
+            // 座標は固定
+            visualTransform.localPosition = originalLocalPosition;
+
+            // 徐々に表示
+            Color color = originalColor;
+            color.a = Mathf.Lerp(0f, originalColor.a, ease);
+            visualRenderer.color = color;
+
+            yield return null;
+        }
+
+        // 見た目を完全に元に戻す
+        visualTransform.localScale = originalScale;
+        visualTransform.localPosition = originalLocalPosition;
+        visualRenderer.color = originalColor;
+
+        // 速度をリセット
+        rb.linearVelocity = Vector2.zero;
+
+        // 操作を戻す
+        can_control = true;
+        isBurrowing = false;
     }
 
     public override Sprite GetDefaultImage()
     {
         return bamboo_default;
+    }
+
+    void OnDestroy()
+    {
+        if (debrisSprite != null)
+            Destroy(debrisSprite);
+
+        if (debrisTexture != null)
+            Destroy(debrisTexture);
     }
 }

@@ -124,11 +124,27 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   sprite: {fileID: 6686378155813495024}
   spear: {fileID: 7542338002247780186, guid: 205178f843d96cc47b4eeed30afe2b4e, type: 3}
+  spearSE: {fileID: 8300000, guid: 448a5754cbe316f4097b31c33ad2b5ed, type: 3}
   wall: {fileID: 3039591459505138851, guid: 422c7e7c0a8b148409dfaaacdd69d842, type: 3}
   bamboo_default: {fileID: 0}
   createPointPrefab: {fileID: 5607859952205750569, guid: ebf10e5f2de97424297213363ff4093f, type: 3}
   MAX_DISTANCE: 2
   DESTROY_TIME: 10
+  BURROW_DISTANCE: 3.5
+  BURROW_DOWN_TIME: 0.35
+  BURROW_WAIT_TIME: 0.25
+  BURROW_UP_TIME: 0.35
+  burrowSE: {fileID: 8300000, guid: afa8fb291231e8241bfb3c6399e78dac, type: 3}
+  emergeSE: {fileID: 8300000, guid: e42a7da609053c848ace18f529f9b8b7, type: 3}
+  BURROW_SCALE_Y: 0.15
+  EMERGE_SCALE_BONUS: 0.12
+  emergeEffect: {fileID: 0}
+  effectOffset: {x: 0, y: 0}
+  debrisCount: 10
+  debrisSpeed: 3.5
+  debrisLifeTime: 0.5
+  debrisSize: 0.12
+  debrisUpOffset: 0.15
 --- !u!114 &79983851847183952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -303,8 +319,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.07}
-  m_Size: {x: 0.13, y: 0.13}
+  m_Offset: {x: -0.0045609237, y: 0.10364874}
+  m_Size: {x: 0.10810752, y: 0.1372975}
   m_Direction: 0
 --- !u!82 &215841513476432622
 AudioSource:

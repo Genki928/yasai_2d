@@ -734,6 +734,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1568022434}
     m_Modifications:
+    - target: {fileID: 360581414529566321, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 836755575369535888, guid: 09e61364bc45d55409449210d9f6f0e7, type: 3}
     - target: {fileID: 1080163192632820843, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
       propertyPath: m_Name
       value: Icons
@@ -814,6 +818,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6349635328131440638, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8517161006842122434, guid: 0422e9c0b9c1c5541863ba7f87f1aacd, type: 3}
     - target: {fileID: 8133548690774025587, guid: 0f897709eb52ba24e9c43931fce5eeb8, type: 3}
       propertyPath: data.id
       value: 7
