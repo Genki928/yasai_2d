@@ -1228,7 +1228,7 @@ MonoBehaviour:
   - {fileID: 8533349016902187879, guid: 15996b4a8a2720d48815dae4879714c3, type: 3}
   readyText: {fileID: 489888933}
   audioAssets: {fileID: 11400000, guid: d8626214e3496f245be488af10390298, type: 2}
-  NEXT_SCENE: 
+  NEXT_SCENE: BattleScene-pvp
 --- !u!1 &1270767327
 GameObject:
   m_ObjectHideFlags: 0
