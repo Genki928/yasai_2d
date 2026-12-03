@@ -35,12 +35,12 @@ public class SelectCursor : MonoBehaviour
         transform.position = icon.transform.position;
         this.model = model;
         this.signboard = signboard;
-        id = 0;
+        this.id = id;
     }
 
     public void Select(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || isDisplaySignboard || interact) return;
+        if (!ctx.performed || isDisplaySignboard) return;
 
         // 入力中じゃなければ中断
         //if (signboard.GetOption(id)) return;
