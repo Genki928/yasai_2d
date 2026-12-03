@@ -114,7 +114,6 @@ public class SelectCursorManager : MonoBehaviour
 
     void InteractCheck(int id)
     {
-        Debug.Log(cursorObj[0].Interact + " / " + cursorObj[1].Interact);
         SetFlash(Color.white, 0.5f, id);
         if (cursorObj.Count(x => x.Interact) == PLAYER_COUNT)
         {
