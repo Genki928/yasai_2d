@@ -122,7 +122,7 @@ MonoBehaviour:
   flash_duration: 0.3
   audioSource: {fileID: 0}
   sprite: {fileID: 0}
-  se1: {fileID: 8300000, guid: 6b86bf8af024f7d4a9894b59048fc879, type: 3}
+  se1: {fileID: 8300000, guid: af54e7c998cdfc34aa4bb28ceae453e0, type: 3}
   bullet: {fileID: 5890270591182050869, guid: 563e2ae8d4c7bdb4486807d061f74089, type: 3}
   bomb: {fileID: 4871254515045110137, guid: e4e66b7bcec66374d80d5cc23e78fe63, type: 3}
   img:

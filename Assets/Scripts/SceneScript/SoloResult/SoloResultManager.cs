@@ -292,7 +292,7 @@ public class SoloResultManager : MonoBehaviour
 public static class Highscore
 {
     public static CharacterScore[] character =
-        Enumerable.Range(0, 6).Select(_ => new CharacterScore()).ToArray();
+        Enumerable.Range(0, 8).Select(_ => new CharacterScore()).ToArray();
 
     public static CharacterScore allCharacter = new();
 

@@ -135,7 +135,9 @@ MonoBehaviour:
   BURROW_WAIT_TIME: 0.25
   BURROW_UP_TIME: 0.35
   burrowSE: {fileID: 8300000, guid: afa8fb291231e8241bfb3c6399e78dac, type: 3}
-  emergeSE: {fileID: 8300000, guid: e42a7da609053c848ace18f529f9b8b7, type: 3}
+  emergeSE: {fileID: 8300000, guid: afa8fb291231e8241bfb3c6399e78dac, type: 3}
+  BURROW_CHECK_STEP: 0.05
+  BURROW_CHECK_SIZE: 0.3
   BURROW_SCALE_Y: 0.15
   EMERGE_SCALE_BONUS: 0.12
   emergeEffect: {fileID: 0}
