@@ -60,7 +60,7 @@ public class MoveSpeed : ModifierAttribute<float>
             float total = 0.0f;
             foreach (var effect in effects)
                 total += effect.Value;
-            return generic + total;
+            return Math.Max(0, generic + total);
         }
     }
 

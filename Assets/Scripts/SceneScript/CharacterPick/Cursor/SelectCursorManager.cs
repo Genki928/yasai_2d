@@ -5,7 +5,6 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using Const;
 using UnityEngine.UI;
 
 public class SelectCursorManager : MonoBehaviour
@@ -21,6 +20,7 @@ public class SelectCursorManager : MonoBehaviour
     [SerializeField] List<GameObject> signboard = new();
     [SerializeField] List<Sprite> sprite = new();
     [SerializeField] GameObject readyText;
+    [SerializeField] Sprite mix;
 
     [Header("Бе Sound")]
     [SerializeField] CharacterSelectAA audioAssets;
@@ -57,6 +57,7 @@ public class SelectCursorManager : MonoBehaviour
             sc.OnInteract += InteractCheck;
             sc.OnCancel += CancelCheck;
             sc.OnReady += DisplayReady;
+            sc.OnMove += CursorMove;
 
             cursor.GetComponent<Image>().sprite = sprite[i];
         }
@@ -64,12 +65,23 @@ public class SelectCursorManager : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
+    void CursorMove()
+    {
+        Debug.Log(cursorObj[0].SelectingCharacterID == cursorObj[1].SelectingCharacterID);
+        if (cursorObj[0].SelectingCharacterID == cursorObj[1].SelectingCharacterID)
+        {
+            cursorObj[0].GetComponent<Image>().enabled = false;
+            cursorObj[1].GetComponent<Image>().sprite = mix;
+        }
+        else
+        {
+            cursorObj[0].GetComponent<Image>().enabled = true;
+            cursorObj[1].GetComponent<Image>().sprite = sprite[1];
+        }
+    }
+
     void DisplayReady()
     {
-        Debug.Log(
-            cursorObj.Count(x => x.Interact) == PLAYER_COUNT
-        );
-
         readyText.SetActive(
             cursorObj.Count(x => x.Interact) == PLAYER_COUNT
         );

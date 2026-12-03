@@ -21,6 +21,7 @@ public class SelectCursor : MonoBehaviour
     public event Action OnInteract;
     public event Action OnReady;
     public event Action OnCancel;
+    public event Action OnMove;
 
     void Start()
     {
@@ -39,7 +40,7 @@ public class SelectCursor : MonoBehaviour
 
     public void Select(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed) return;
+        if (!ctx.performed || isDisplaySignboard) return;
 
         // 入力中じゃなければ中断
         //if (signboard.GetOption(id)) return;
@@ -132,6 +133,7 @@ public class SelectCursor : MonoBehaviour
 
         // カーソルの描画
         Draw();
+        OnMove?.Invoke();
 
         // SEの再生
         audioSource.PlayOneShot(audioAssets.CursorMoveSE);
@@ -157,6 +159,8 @@ public class SelectCursor : MonoBehaviour
 
     public void ToggleDoDisplaySignboard(InputAction.CallbackContext ctx)
     {
+        if (!ctx.performed || interact) return;
+
         isDisplaySignboard = !isDisplaySignboard;
         signboard.gameObject.SetActive(isDisplaySignboard);
         audioSource.PlayOneShot(audioAssets.DisplaySignboardSE);
