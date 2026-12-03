@@ -1,16 +1,16 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
 /// キャベツのブーメラン
-/// ・一直線に飛んだあと、持ち主に向かって戻ってくる(持ち主に触れたら消える)
-/// ・多段ヒット(同じ相手には hitInterval 秒おきにヒット)
-/// プレハブには Collider2D(Is Trigger ON)を付けてください。
+/// ・一直線に飛んだあと、持ち主に向かって戻る
+/// ・同じ相手には hitInterval 秒おきにヒット
 /// </summary>
 public class Boomerang : MonoBehaviour
 {
-    [SerializeField] float spinSpeed = 720f;        // 回転速度(度/秒)
-    [SerializeField] float catchRadius = 0.6f;      // 持ち主にこの距離まで近づいたら回収
+    [SerializeField] float spinSpeed = 720f;
+    [SerializeField] float catchRadius = 0.6f;
     [SerializeField] float returnSpeedMultiplier = 1.2f;
 
     CharBase owner;
@@ -24,16 +24,16 @@ public class Boomerang : MonoBehaviour
     float travelled = 0f;
     bool returning = false;
 
-    // 相手ごとの次にヒットできる時刻(多段ヒット用)
-    readonly Dictionary<CharBase, float> nextHitTime = new();
+    // 相手ごとの次回ヒット可能時刻
+    readonly Dictionary<IBurst, float> nextHitTime = new();
 
-    /// <param name="owner"> 投げたキャラ </param>
-    /// <param name="dir"> 飛ばす向き </param>
-    /// <param name="damage"> 1ヒットあたりのダメージ </param>
-    /// <param name="speed"> 飛ぶ速さ </param>
-    /// <param name="outDistance"> 行きの飛距離 </param>
-    /// <param name="hitInterval"> 同じ相手への多段ヒット間隔(秒) </param>
-    public void Init(CharBase owner, Vector2 dir, int damage, float speed, float outDistance, float hitInterval)
+    public void Init(
+        CharBase owner,
+        Vector2 dir,
+        int damage,
+        float speed,
+        float outDistance,
+        float hitInterval)
     {
         this.owner = owner;
         ownerId = owner.id;
@@ -46,7 +46,6 @@ public class Boomerang : MonoBehaviour
 
     void Update()
     {
-        // 持ち主がいなくなったら消える(キャラ切り替え・リセット対策)
         if (owner == null)
         {
             Destroy(gameObject);
@@ -57,16 +56,21 @@ public class Boomerang : MonoBehaviour
 
         if (!returning)
         {
-            // 行き:一直線
             transform.position += (Vector3)(dir * step);
             travelled += step;
-            if (travelled >= outDistance) returning = true;
+
+            if (travelled >= outDistance)
+                returning = true;
         }
         else
         {
-            // 帰り:持ち主の現在位置に向かう
             Vector3 target = owner.transform.position;
-            transform.position = Vector3.MoveTowards(transform.position, target, step * returnSpeedMultiplier);
+
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                target,
+                step * returnSpeedMultiplier
+            );
 
             if (Vector2.Distance(transform.position, target) <= catchRadius)
             {
@@ -80,13 +84,25 @@ public class Boomerang : MonoBehaviour
 
     void OnTriggerStay2D(Collider2D other)
     {
-        var target = other.GetComponentInParent<CharBase>();
-        if (target == null || target == owner || target.id == ownerId) return;
+        // IBurstを持っているか確認
+        if (!other.TryGetComponent<IBurst>(out var target))
+            return;
 
-        // 多段ヒット:間隔が空くまで同じ相手には当てない
-        if (nextHitTime.TryGetValue(target, out float next) && Time.time < next) return;
+        // 持ち主・同じIDは無視
+        if (target.id == ownerId)
+            return;
+
+        // 多段ヒット判定
+        if (nextHitTime.TryGetValue(target, out float next)
+            && Time.time < next)
+            return;
+
         nextHitTime[target] = Time.time + hitInterval;
 
-        target.Damage(new(damage, DamageType.Soundable), ownerId);
+        // ダメージ
+        target.Damage(
+            new(damage, DamageType.Soundable),
+            ownerId
+        );
     }
 }
