@@ -27,6 +27,8 @@ public class SelectCursorManager : MonoBehaviour
     AudioSource audioSource;
 
     [SerializeField] string NEXT_SCENE = "";
+    static readonly int FlashAmountID = Shader.PropertyToID("_FlashAmount");
+    static readonly int FlashColorID = Shader.PropertyToID("_FlashColor");
 
     // 全員決定しているか
     public bool IsAllPlayerReady =>
@@ -34,6 +36,21 @@ public class SelectCursorManager : MonoBehaviour
 
     // キャンセル操作を検知するフラグ
     public bool WasCanceled { get; private set; }
+    [SerializeField] List<Image> targetImage = new();
+
+    Material[] flashMaterial = new Material[2];
+    float[] timer = new float[2];
+
+
+    void Awake()
+    {
+        // 元のMaterialを複製
+        for (int i = 0; i < PLAYER_COUNT; i++)
+        {
+            flashMaterial[i] = Instantiate(targetImage[i].material);
+            targetImage[i].material = flashMaterial[i];
+        }
+    }
 
     void Start()
     {
@@ -65,9 +82,17 @@ public class SelectCursorManager : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-    void CursorMove()
+    void Update()
     {
-        Debug.Log(cursorObj[0].SelectingCharacterID == cursorObj[1].SelectingCharacterID);
+        for (int i = 0; i < PLAYER_COUNT; i++)
+        {
+            timer[i] = Mathf.Max(0.0f, timer[i] - Time.deltaTime);
+            flashMaterial[i].SetFloat(FlashAmountID, timer[i]);
+        }
+    }
+
+    void CursorMove()
+    {   
         if (cursorObj[0].SelectingCharacterID == cursorObj[1].SelectingCharacterID)
         {
             cursorObj[0].GetComponent<Image>().enabled = false;
@@ -87,8 +112,9 @@ public class SelectCursorManager : MonoBehaviour
         );
     }
 
-    void InteractCheck()
+    void InteractCheck(int id)
     {
+        SetFlash(Color.white, 0.5f, id);
         if (cursorObj.Count(x => x.Interact) == PLAYER_COUNT)
         {
             if (PLAYER_COUNT == 2)
@@ -176,5 +202,13 @@ public class SelectCursorManager : MonoBehaviour
         yield return new WaitForSeconds(clip.length);
 
         SceneManager.LoadScene(sceneName);
+    }
+    private void SetFlash(Color color, float amount, int id)
+    {
+        if (flashMaterial == null) return;
+
+        flashMaterial[id].SetColor(FlashColorID, color);
+        flashMaterial[id].SetFloat(FlashAmountID, amount);
+        timer[id] = amount;
     }
 }

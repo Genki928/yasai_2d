@@ -336,7 +336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: ad761ffb051b42948bfaef5828b37e40, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1338,6 +1338,7 @@ MonoBehaviour:
   ui: {fileID: 1568022430}
   firstIcon:
   - {fileID: 732857880}
+  - {fileID: 732857880}
   model:
   - model: {fileID: 167327696}
     name: {fileID: 893874243}
@@ -1347,11 +1348,17 @@ MonoBehaviour:
     lore2: {fileID: 324538371}
   signboard:
   - {fileID: 1271608925}
+  - {fileID: 1271608925}
   sprite:
   - {fileID: -1645374030688051754, guid: 9694b69fe91b91b40a36a9b0d5ece5de, type: 3}
+  - {fileID: -1645374030688051754, guid: 9694b69fe91b91b40a36a9b0d5ece5de, type: 3}
   readyText: {fileID: 155271585}
+  mix: {fileID: -7208024073301661153, guid: 2352e652b8d494642a46d15628950891, type: 3}
   audioAssets: {fileID: 11400000, guid: d8626214e3496f245be488af10390298, type: 2}
   NEXT_SCENE: BattleScene-pve
+  targetImage:
+  - {fileID: 167327696}
+  - {fileID: 167327696}
 --- !u!1 &1271608925 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2613502841465508796, guid: 0b3bc6057ced1a54e96cf0fb0db44938, type: 3}

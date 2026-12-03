@@ -18,7 +18,7 @@ public class SelectCursor : MonoBehaviour
     GameObject signboard;
     bool isDisplaySignboard = false;
 
-    public event Action OnInteract;
+    public event Action<int> OnInteract;
     public event Action OnReady;
     public event Action OnCancel;
     public event Action OnMove;
@@ -40,13 +40,13 @@ public class SelectCursor : MonoBehaviour
 
     public void Select(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || isDisplaySignboard) return;
+        if (!ctx.performed || isDisplaySignboard || interact) return;
 
         // 入力中じゃなければ中断
         //if (signboard.GetOption(id)) return;
 
         // 入力を真に切り替える
-        OnInteract?.Invoke();
+        OnInteract?.Invoke(id);
         interact = true;
         OnReady?.Invoke();
 
