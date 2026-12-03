@@ -458,7 +458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IconSelecter
   icons:
-  - {fileID: 1081700274305460004}
+  - {fileID: 4707102964198317625}
   - {fileID: 9016883946788575289}
   - {fileID: 4618156151337208691}
   - {fileID: 4618156151337208691}
@@ -530,8 +530,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IconSelecter
   icons:
-  - {fileID: 1835855316210872811}
   - {fileID: 4618156151337208691}
+  - {fileID: 1835855316210872811}
   - {fileID: 9016883946788575289}
   - {fileID: 9016883946788575289}
   data:
@@ -752,14 +752,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IconSelecter
   icons:
-  - {fileID: 4707102964198317625}
   - {fileID: 1081700274305460004}
+  - {fileID: 4707102964198317625}
   - {fileID: 8133548690774025587}
   - {fileID: 8133548690774025587}
   data:
     name: "\u30BF\u30B1\u30CE\u30B3"
-    lore: {fileID: 11400000, guid: bc398cef82aebeb47b803c62d5a0cf95, type: 2}
-    id: 5
+    lore: {fileID: 11400000, guid: bc451bf3b1120fd4fb5e18cc9d7a5a6c, type: 2}
+    id: 7
     size: {x: 700, y: 900}
     sprite: {fileID: 1173672819109715352, guid: 8475395806b79504d8d8b92794ac6efe, type: 3}
     interactedSprite: {fileID: 7669528484303914103, guid: 2ae907189da6e474f9a87318d77ddd23, type: 3}
@@ -825,7 +825,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IconSelecter
   icons:
   - {fileID: 7296355241227842971}
-  - {fileID: 4618156151337208691}
+  - {fileID: 8133548690774025587}
   - {fileID: 1081700274305460004}
   - {fileID: 1081700274305460004}
   data:
@@ -978,7 +978,7 @@ MonoBehaviour:
   data:
     name: "\u304A\u307E\u304B\u305B"
     lore: {fileID: 11400000, guid: de6d822c134e69d40aa9c73829eaaf4c, type: 2}
-    id: 6
+    id: 8
     size: {x: 500, y: 500}
     sprite: {fileID: -5607665994977009084, guid: 5e5181d04afd86f4582999e3fc5e3616, type: 3}
     interactedSprite: {fileID: -5607665994977009084, guid: 5e5181d04afd86f4582999e3fc5e3616, type: 3}
@@ -1122,7 +1122,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8621175409208223273, guid: f690d899253831a43b94598b0f70ba64, type: 3}
+  m_Sprite: {fileID: 836755575369535888, guid: 09e61364bc45d55409449210d9f6f0e7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1193,17 +1193,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IconSelecter
   icons:
-  - {fileID: 4618156151337208691}
   - {fileID: 8133548690774025587}
+  - {fileID: 4618156151337208691}
   - {fileID: 4707102964198317625}
   - {fileID: 4707102964198317625}
   data:
     name: "\u30AD\u30E3\u30D9\u30C4"
-    lore: {fileID: 11400000, guid: bc398cef82aebeb47b803c62d5a0cf95, type: 2}
-    id: 5
-    size: {x: 700, y: 900}
+    lore: {fileID: 11400000, guid: f4b4e716149269545a0ea07dc4dd0aa1, type: 2}
+    id: 6
+    size: {x: 900, y: 900}
     sprite: {fileID: 836755575369535888, guid: b36f422f933657a46be50aa91c9c5ed2, type: 3}
-    interactedSprite: {fileID: -6936863397466563725, guid: 8ae7cdb6c74e9bc4e90a099a526ccffa, type: 3}
+    interactedSprite: {fileID: 6946302874603371762, guid: 2293bf68f58eb0b48af2541b56d0a2f0, type: 3}
 --- !u!1 &5330766503134262456
 GameObject:
   m_ObjectHideFlags: 0
@@ -1866,7 +1866,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8621175409208223273, guid: f690d899253831a43b94598b0f70ba64, type: 3}
+  m_Sprite: {fileID: 8517161006842122434, guid: 0422e9c0b9c1c5541863ba7f87f1aacd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
