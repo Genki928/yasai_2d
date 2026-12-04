@@ -21,7 +21,7 @@ public class Bamboo : CharBase
     [SerializeField] float MAX_DISTANCE = 1.0f;
     InputAction holdAction;
     float holdPer = 0.0f;
-    [SerializeField] float DESTROY_TIME = 10.0f;
+    [SerializeField] float DESTROY_TIME = 5.0f;
 
     [Header("◇地中潜行")]
     [SerializeField] float BURROW_DISTANCE = 2.5f;
@@ -50,9 +50,14 @@ public class Bamboo : CharBase
     [SerializeField] float debrisSize = 0.12f;
     [SerializeField] float debrisUpOffset = 0.15f;
 
+    // 潜行中の無敵判定
     bool isBurrowing = false;
 
-    // 潜行時の見た目専用オブジェクト
+    // コライダー管理
+    Collider2D[] myColliders;
+    bool[] colliderStates;
+
+    // 見た目専用オブジェクト
     Transform visualTransform;
     SpriteRenderer visualRenderer;
 
@@ -69,7 +74,25 @@ public class Bamboo : CharBase
         if (bamboo_default == null && sprite != null)
             bamboo_default = sprite.sprite;
 
+        // コライダーを取得して元の状態を保存
+        myColliders = GetComponents<Collider2D>();
+        colliderStates = new bool[myColliders.Length];
+
+        for (int i = 0; i < myColliders.Length; i++)
+        {
+            colliderStates[i] = myColliders[i].enabled;
+        }
+
         CreateBurrowVisual();
+    }
+
+    // 潜行中はダメージを受けない
+    public override void Damage(Damage damage, int id)
+    {
+        if (isBurrowing)
+            return;
+
+        base.Damage(damage, id);
     }
 
     // 見た目専用オブジェクトを自動生成
@@ -270,7 +293,6 @@ public class Bamboo : CharBase
                 DESTROY_TIME
             );
 
-            // SE再生
             if (emergeSE != null)
                 audioSource.PlayOneShot(emergeSE);
 
@@ -292,6 +314,15 @@ public class Bamboo : CharBase
         if (burrowDirection == Vector2.zero)
             burrowDirection = Vector2.right;
 
+        // 無敵ON
+        isBurrowing = true;
+
+        // ボタンを押した瞬間にコライダーを無効化
+        for (int i = 0; i < myColliders.Length; i++)
+        {
+            myColliders[i].enabled = false;
+        }
+
         cooltime[(int)SkillName.Dash].SetCooltime();
 
         StartCoroutine(Burrow(burrowDirection));
@@ -311,7 +342,6 @@ public class Bamboo : CharBase
             if (hit == null)
                 continue;
 
-            // 自分自身は無視
             if (hit.transform.root == transform.root)
                 continue;
 
@@ -333,7 +363,6 @@ public class Bamboo : CharBase
 
         float step = Mathf.Max(BURROW_CHECK_STEP, 0.01f);
 
-        // 少しずつ前方を調べる
         for (float distance = step;
              distance <= BURROW_DISTANCE;
              distance += step)
@@ -341,44 +370,41 @@ public class Bamboo : CharBase
             Vector3 checkPosition = startPosition +
                 (Vector3)(burrowDirection * distance);
 
-            // 壁を検知したら、それ以上進まない
             if (IsWallAtPosition(checkPosition, checkSize))
                 break;
 
-            // 壁がなければ安全な位置として保存
             lastSafePosition = checkPosition;
         }
 
-        // 壁がなければ最大距離まで進む
         return lastSafePosition;
     }
 
     IEnumerator Burrow(Vector2 burrowDirection)
     {
         if (visualTransform == null || visualRenderer == null)
+        {
+            // 異常終了時はコライダーと無敵状態を復元
+            RestoreColliders();
+            isBurrowing = false;
+            can_control = true;
             yield break;
+        }
 
-        isBurrowing = true;
         can_control = false;
 
-        // 移動中の速度を止める
         rb.linearVelocity = Vector2.zero;
 
         if (burrowSE != null)
             audioSource.PlayOneShot(burrowSE);
 
-        // コライダーを取得
         Collider2D myCollider = GetComponent<Collider2D>();
 
-        // 現在位置を保存
         Vector3 startPosition = transform.position;
 
-        // 潜行前の見た目を保存
         Vector3 originalScale = visualTransform.localScale;
         Vector3 originalLocalPosition = visualTransform.localPosition;
         Color originalColor = visualRenderer.color;
 
-        // 移動先の判定サイズ
         Vector2 checkSize = Vector2.one * BURROW_CHECK_SIZE;
 
         if (myCollider != null)
@@ -386,7 +412,6 @@ public class Bamboo : CharBase
             checkSize = myCollider.bounds.size * BURROW_CHECK_SIZE;
         }
 
-        // 壁にぶつかる直前まで進める位置を取得
         Vector3 endPosition = GetBurrowDestination(
             startPosition,
             burrowDirection.normalized,
@@ -402,7 +427,6 @@ public class Bamboo : CharBase
 
             float t = Mathf.Clamp01(timer / BURROW_DOWN_TIME);
 
-            // Y方向だけ縮める
             float scaleY = Mathf.Lerp(
                 originalScale.y,
                 originalScale.y * BURROW_SCALE_Y,
@@ -415,10 +439,8 @@ public class Bamboo : CharBase
                 originalScale.z
             );
 
-            // 座標は固定して、地面に沈むように見せる
             visualTransform.localPosition = originalLocalPosition;
 
-            // 徐々に透明にする
             Color color = originalColor;
             color.a = Mathf.Lerp(originalColor.a, 0f, t);
             visualRenderer.color = color;
@@ -426,7 +448,6 @@ public class Bamboo : CharBase
             yield return null;
         }
 
-        // 完全に潜った状態
         visualRenderer.color = new Color(
             originalColor.r,
             originalColor.g,
@@ -434,19 +455,12 @@ public class Bamboo : CharBase
             0f
         );
 
-        // コライダーを一時的に無効化
-        Collider2D[] colliders = GetComponents<Collider2D>();
-
-        foreach (Collider2D col in colliders)
-            col.enabled = false;
-
         // 地中を移動
         transform.position = endPosition;
 
         // 地中で待機
         yield return new WaitForSeconds(BURROW_WAIT_TIME);
 
-        // 出現SE
         if (emergeSE != null)
             audioSource.PlayOneShot(emergeSE);
 
@@ -463,9 +477,8 @@ public class Bamboo : CharBase
             );
         }
 
-        // コライダーを復活
-        foreach (Collider2D col in colliders)
-            col.enabled = true;
+        // 出現演出開始時にコライダーを復活
+        RestoreColliders();
 
         // 出現開始
         timer = 0f;
@@ -476,10 +489,8 @@ public class Bamboo : CharBase
 
             float t = Mathf.Clamp01(timer / BURROW_UP_TIME);
 
-            // EaseOut
             float ease = 1f - Mathf.Pow(1f - t, 3f);
 
-            // 少し大きく膨らんでから元に戻る
             float bonus = Mathf.Sin(t * Mathf.PI) * EMERGE_SCALE_BONUS;
 
             float scaleY = Mathf.Lerp(
@@ -496,10 +507,8 @@ public class Bamboo : CharBase
                 originalScale.z
             );
 
-            // 座標は固定
             visualTransform.localPosition = originalLocalPosition;
 
-            // 徐々に表示
             Color color = originalColor;
             color.a = Mathf.Lerp(0f, originalColor.a, ease);
             visualRenderer.color = color;
@@ -512,12 +521,24 @@ public class Bamboo : CharBase
         visualTransform.localPosition = originalLocalPosition;
         visualRenderer.color = originalColor;
 
-        // 速度をリセット
         rb.linearVelocity = Vector2.zero;
 
-        // 操作を戻す
+        // 操作を戻して無敵OFF
         can_control = true;
         isBurrowing = false;
+    }
+
+    // コライダーを元の状態に戻す
+    void RestoreColliders()
+    {
+        if (myColliders == null || colliderStates == null)
+            return;
+
+        for (int i = 0; i < myColliders.Length; i++)
+        {
+            if (myColliders[i] != null)
+                myColliders[i].enabled = colliderStates[i];
+        }
     }
 
     public override Sprite GetDefaultImage()

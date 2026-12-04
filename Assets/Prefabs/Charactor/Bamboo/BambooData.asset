@@ -15,10 +15,10 @@ MonoBehaviour:
   char_name: "\u30BF\u30B1\u30CE\u30B3"
   speed: 4
   max_burst: 200
-  regen_burst_cooltime: 120
-  restart_regen_burst_value: 60
-  skill_1_rigid: 0.3
-  skill_1_cooltime: 0.5
+  regen_burst_cooltime: 3
+  restart_regen_burst_value: 2
+  skill_1_rigid: 0.1
+  skill_1_cooltime: 0.4
   skill_2_rigid: 0
   skill_2_cooltime: 5
-  dash_cooltime: 1
+  dash_cooltime: 1.5

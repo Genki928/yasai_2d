@@ -129,7 +129,7 @@ MonoBehaviour:
   bamboo_default: {fileID: 0}
   createPointPrefab: {fileID: 5607859952205750569, guid: ebf10e5f2de97424297213363ff4093f, type: 3}
   MAX_DISTANCE: 2
-  DESTROY_TIME: 10
+  DESTROY_TIME: 8
   BURROW_DISTANCE: 3.5
   BURROW_DOWN_TIME: 0.35
   BURROW_WAIT_TIME: 0.25
