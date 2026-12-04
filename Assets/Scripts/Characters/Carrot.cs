@@ -151,7 +151,7 @@ public class Carrot : CharBase
         GameObject obj = Instantiate(collision);
 
         obj.GetComponent<SimpleDamageArea>().
-            Init(id, new(headBangDamage, DamageType.Soundable), Vector2.zero);
+            Init(id, new(tackleDamage, DamageType.Soundable), Vector2.zero);
 
         Vector2 offset = direction.normalized * 1.0f;
 
